@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GoalScore — Профессиональная футбольная экипировка</title>
+    <title>GoalScore — Каталог бутс</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,8 +11,8 @@
         <div class="container">
             <div class="logo">⚽ GOALSCORE</div>
             <nav class="nav">
-                <a href="index.html" class="active">Главная</a>
-                <a href="catalog.html">Бутсы</a>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html" class="active">Бутсы</a>
                 <a href="equipment.html">Экипировка</a>
                 <a href="balls.html">Мячи</a>
                 <a href="accessories.html">Аксессуары</a>
@@ -21,57 +21,122 @@
         </div>
     </header>
 
-    <section class="hero">
+    <section class="page-header">
         <div class="container">
-            <div class="hero-content">
-                <h1>ТВОЙ ЗАРЯД <span class="highlight">НА ПОБЕДУ</span></h1>
-                <p>Профессиональная футбольная экипировка для тех, кто не согласен на компромиссы. Технологичные бутсы, идеальные сцепление и максимальный контроль мяча.</p>
-                <div class="hero-buttons">
-                    <a href="catalog.html" class="btn btn-primary">В каталог →</a>
-                    <a href="contacts.html" class="btn btn-secondary">О бренде</a>
-                </div>
-                <div class="stats">
-                    <div><strong>10K+</strong><br>Довольных клиентов</div>
-                    <div><strong>24h</strong><br>Быстрая доставка</div>
-                    <div><strong>100%</strong><br>Гарантия оригинала</div>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="product-image">
-    <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
-        <rect width="100%" height="100%" fill="#1a1a1a"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00ff66" font-size="14">
-            Nike Mercurial Vapor 16
-        </text>
-    </svg>
-</div>
+            <h1>КАТАЛОГ БУТС</h1>
+            <div class="filters">
+                <button class="filter-btn active">Все</button>
+                <button class="filter-btn">Для естественных покрытий</button>
+                <button class="filter-btn">Для искусственных покрытий</button>
+                <button class="filter-btn">Зал</button>
+                <button class="filter-btn">Детские</button>
             </div>
         </div>
     </section>
 
-    <section class="collections">
+    <section class="products">
         <div class="container">
-            <h2>ИССЛЕДУЙ НАШИ КОЛЛЕКЦИИ</h2>
-            <div class="collection-grid">
-                <div class="collection-card">
-                    <h3>БУТСЫ</h3>
-                    <p>Профессиональные бутсы для любых покрытий: FG, AG, TF, IC.</p>
-                    <a href="catalog.html" class="btn btn-small">Перейти →</a>
+            <div class="product-grid">
+                <!-- Товар 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100%" height="100%" fill="#1a1a1a"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00ff66" font-size="14">
+                                Nike Mercurial Vapor 16
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Nike Mercurial Vapor 16</h3>
+                        <p class="price">14 990 ₽</p>
+                        <button class="add-to-cart btn btn-small">В корзину</button>
+                    </div>
                 </div>
-                <div class="collection-card">
-                    <h3>ЭКИПИРОВКА</h3>
-                    <p>Технологичная тренировочная и игровая форма для команд и индивидуалов.</p>
-                    <a href="equipment.html" class="btn btn-small">Перейти →</a>
+
+                <!-- Товар 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100%" height="100%" fill="#1a1a1a"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00ff66" font-size="14">
+                                Adidas Predator Edge
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Adidas Predator Edge</h3>
+                        <p class="price">16 490 ₽</p>
+                        <button class="add-to-cart btn btn-small">В корзину</button>
+                    </div>
                 </div>
-                <div class="collection-card">
-                    <h3>МЯЧИ</h3>
-                    <p>Официальные матчевые и тренировочные мячи топовых лиг мира.</p>
-                    <a href="balls.html" class="btn btn-small">Перейти →</a>
+
+                <!-- Товар 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100%" height="100%" fill="#1a1a1a"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00ff66" font-size="14">
+                                Nike Phantom GX 2
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Nike Phantom GX 2</h3>
+                        <p class="price">15 990 ₽</p>
+                        <button class="add-to-cart btn btn-small">В корзину</button>
+                    </div>
                 </div>
-                <div class="collection-card">
-                    <h3>АКСЕССУАРЫ</h3>
-                    <p>Щитки, гетры, сумки и средства ухода за экипировкой профессионального уровня.</p>
-                    <a href="accessories.html" class="btn btn-small">Перейти →</a>
+
+                <!-- Товар 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100%" height="100%" fill="#1a1a1a"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00ff66" font-size="14">
+                                Puma Future Ultimate
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Puma Future Ultimate</h3>
+                        <p class="price">12 990 ₽</p>
+                        <button class="add-to-cart btn btn-small">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- Товар 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100%" height="100%" fill="#1a1a1a"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00ff66" font-size="14">
+                                Adidas X Crazyfast
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Adidas X Crazyfast</h3>
+                        <p class="price">13 490 ₽</p>
+                        <button class="add-to-cart btn btn-small">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- Товар 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100%" height="100%" fill="#1a1a1a"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00ff66" font-size="14">
+                                Nike Tiempo Legend 10
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Nike Tiempo Legend 10</h3>
+                        <p class="price">13 990 ₽</p>
+                        <button class="add-to-cart btn btn-small">В корзину</button>
+                    </div>
                 </div>
             </div>
         </div>
