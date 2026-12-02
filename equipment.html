@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoalScore — Футбольная экипировка</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="container top-in">
+  <a class="logo" href="index.html"><span class="mark">G</span> GOALSCORE</a>
+  <nav class="main">
+    <a href="index.html">Главная</a>
+    <a href="boots.html">Бутсы</a>
+    <a href="equipment.html" class="active">Экипировка</a>
+    <a href="balls.html">Мячи</a>
+    <a href="accessories.html">Аксессуары</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
+  <button class="search-toggle" title="Поиск">🔍</button>
+  <button class="cart-btn">🛒 Корзина <b class="cart-count">0</b></button>
+</div>
+<div class="container search-box" hidden><input class="search-input" placeholder="Поиск по экипировке..."></div>
+</header>
 
+<section class="phead"><div class="container">
+  <span class="overline">ПРОФЕССИОНАЛЬНАЯ ЭКИПИРОВКА</span>
+  <h1 style="text-transform:none">Футбольная экипировка</h1>
+  <p class="lead">Высококачественная форма для тренировок и матчей. Футболки, шорты и полные комплекты для любителей спорта.</p>
+  <div class="filters">
+    <button class="fbtn active" data-f="all">Все товары</button>
+    <button class="fbtn" data-f="shirt">Футболки</button>
+    <button class="fbtn" data-f="shorts">Шорты</button>
+    <button class="fbtn" data-f="kit">Комплекты</button>
+  </div>
+</div></section>
+
+<section><div class="container"><div class="grid">
+  <article class="card" data-cat="shirt"><div class="card-img" style="--c1:#b3202c;--bg:#f3f3f3"><span class="badge">ХИТ ПРОДАЖ</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#shirt"/></svg><button class="qadd">+</button></div><div class="card-body"><h3>Футболка «Красный дракон»</h3><p class="desc">Polyester</p><div class="prow"><span class="price">2 490 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="shorts"><div class="card-img" style="--c1:#161616;--bg:#f3f3f3"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#shorts"/></svg><button class="qadd">+</button></div><div class="card-body"><h3>Шорты «Титан»</h3><p class="desc">Polyester</p><div class="prow"><span class="price">1 990 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="kit"><div class="card-img" style="--c1:#1e63c4;--c2:#1e63c4;--bg:#f3f3f3"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#kit"/></svg><button class="qadd">+</button></div><div class="card-body"><h3>Комплект «Чемпион»</h3><p class="desc">Polyester</p><div class="prow"><span class="price">4 990 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="shirt"><div class="card-img" style="--c1:#0e6b4a;--bg:#f3f3f3"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#shirt"/></svg><button class="qadd">+</button></div><div class="card-body"><h3>Футболка «Зеленый шторм»</h3><p class="desc">Polyester</p><div class="prow"><span class="price">2 490 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="shorts"><div class="card-img" style="--c1:#8a8f94;--bg:#f3f3f3"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#shorts"/></svg><button class="qadd">+</button></div><div class="card-body"><h3>Шорты «Титан» (Серый)</h3><p class="desc">Polyester</p><div class="prow"><span class="price">1 990 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="kit"><div class="card-img" style="--c1:#f7f7f7;--c2:#ffffff;--bg:#f3f3f3"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#kit"/></svg><button class="qadd">+</button></div><div class="card-body"><h3>Комплект «Классика»</h3><p class="desc">Polyester</p><div class="prow"><span class="price">4 990 ₽</span><button class="add">В корзину</button></div></div></article>
+</div></div></section>
+
+<section class="sec"><div class="container">
+  <div class="promo">
+    <div><h3>СКИДКА -15% НА ПЕРВЫЙ ЗАКАЗ</h3><p>Оставьте email — пришлём промокод на первую покупку оригинальной экипировки со скидкой 15%.</p></div>
+    <form class="subscribe-form"><input type="email" placeholder="Ваш email" required><button class="btn btn-grn">Получить код</button></form>
+  </div>
+</div></section>
+
+<footer class="footer"><div class="container">
+  <div class="fgrid">
+    <div><a class="logo" href="index.html"><span class="mark">G</span> GoalScore</a><p>Магазин профессиональной футбольной экипировки. Только оригинал от мировых брендов с быстрой доставкой по всей России.</p></div>
+    <div><h4>МАГАЗИН</h4><a href="boots.html">Все бутсы</a><a href="equipment.html">Новые поступления</a><a href="balls.html">Мячи</a><a href="accessories.html">Аксессуары</a></div>
+    <div><h4>КОМПАНИЯ</h4><a href="contacts.html">О нас</a><a href="contacts.html">Наши бренды</a><a href="contacts.html">Контакты</a></div>
+    <div><h4>ПОДДЕРЖКА</h4><a href="contacts.html">Доставка и оплата</a><a href="contacts.html">Обмен и возврат</a><a href="contacts.html#faq">FAQ</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 GOALSCORE. Все права защищены.</span><span>Политика конфиденциальности · Пользовательское соглашение</span></div>
+</div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
