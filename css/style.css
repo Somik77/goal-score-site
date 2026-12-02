@@ -119,3 +119,27 @@ details .ans{padding:0 18px 16px;color:var(--mut);font-size:13px}
 /* Адаптив */
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.cols4{grid-template-columns:repeat(2,1fr)}.hero-in{grid-template-columns:1fr}.c-grid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.grid,.cols4{grid-template-columns:1fr}h1.hero-t{font-size:36px}.phead h1{font-size:28px}h1.c-t{font-size:30px}.top-in{flex-wrap:wrap;height:auto;padding:10px 0}}
+/* ===== Страница "О бренде" ===== */
+.c-t .grn{color:var(--grn)}
+.manifest{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--grn);border-radius:14px;padding:34px 38px;margin:10px 0 34px}
+.manifest .quote{font-size:22px;font-weight:700;line-height:1.45;margin-bottom:18px}
+.manifest .quote span{color:var(--grn)}
+.manifest p{color:var(--mut);font-size:14px;margin-bottom:10px;max-width:820px}
+.manifest p b{color:var(--txt)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tl{position:relative;margin:26px 0 10px;padding-left:28px;border-left:2px solid var(--line)}
+.tl-item{position:relative;padding:0 0 26px 18px}
+.tl-item::before{content:'';position:absolute;left:-35px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 4px #2ce04c22}
+.tl-item b{color:var(--grn);font-size:18px;display:block;margin-bottom:4px}
+.tl-item p{color:var(--mut);font-size:14px;max-width:680px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.rev .stars{color:var(--lime);letter-spacing:3px}
+.rev p{color:var(--mut);font-size:13px;flex:1}
+.rev .who{font-size:13px;font-weight:700}
+.rev .who span{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.cta-big{background:linear-gradient(135deg,#123018,#141416 60%);border:1px solid #1d5a2a;border-radius:16px;padding:46px 30px;text-align:center;box-shadow:0 0 80px #2ce04c1a}
+.cta-big h2{font-size:32px;text-transform:uppercase;margin-bottom:12px}
+.cta-big p{color:var(--mut);max-width:600px;margin:0 auto 24px}
+.cta-big .code{display:inline-block;margin-top:16px;border:1px dashed var(--lime);color:var(--lime);border-radius:8px;padding:8px 16px;font-weight:800;letter-spacing:2px}
+@media(max-width:1000px){.revs,.cols3{grid-template-columns:1fr}}
