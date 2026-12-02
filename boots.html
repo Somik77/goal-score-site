@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoalScore — Каталог бутс</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="container top-in">
+  <a class="logo" href="index.html"><span class="mark">G</span> GOALSCORE</a>
+  <nav class="main">
+    <a href="index.html">Главная</a>
+    <a href="boots.html" class="active">Бутсы</a>
+    <a href="equipment.html">Экипировка</a>
+    <a href="balls.html">Мячи</a>
+    <a href="accessories.html">Аксессуары</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
+  <button class="search-toggle" title="Поиск">🔍</button>
+  <button class="cart-btn">🛒 Корзина <b class="cart-count">0</b></button>
+</div>
+<div class="container search-box" hidden><input class="search-input" placeholder="Поиск по каталогу бутс..."></div>
+</header>
 
+<section class="phead"><div class="container">
+  <span class="overline">ПРОФЕССИОНАЛЬНАЯ ЭКИПИРОВКА</span>
+  <h1>Каталог бутс</h1>
+  <div class="filters">
+    <button class="fbtn active" data-f="all">Все</button>
+    <button class="fbtn" data-f="fg">Для естественных покрытий</button>
+    <button class="fbtn" data-f="ag">Для искусственных покрытий</button>
+    <button class="fbtn" data-f="ic">Зал</button>
+    <button class="fbtn" data-f="kids">Детские</button>
+  </div>
+</div></section>
+
+<section><div class="container"><div class="grid">
+  <article class="card" data-cat="fg"><div class="card-img" style="--c1:#54e636;--c2:#0c0c0c;--bg:#131a12"><span class="badge">ХИТ</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#boot"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">FG · NATURAL</span><h3>Nike Mercurial Vapor 16</h3><p class="desc">Лёгкие бутсы для скорости на естественном газоне.</p><div class="prow"><span class="price">14 990 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="fg"><div class="card-img" style="--c1:#d92332;--c2:#141414;--bg:#1a1213"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#boot"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">FG · CONTROL</span><h3>Adidas Predator Edge</h3><p class="desc">Максимальный контроль мяча и точность ударов.</p><div class="prow"><span class="price">16 490 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="ag"><div class="card-img" style="--c1:#e9e9e9;--c2:#141414;--bg:#161616"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#boot"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">AG · ARTIFICIAL</span><h3>Nike Phantom GX 2</h3><p class="desc">Техничная игра и цепкое сцепление на искусственных полях.</p><div class="prow"><span class="price">15 990 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="ag"><div class="card-img" style="--c1:#1879d6;--c2:#ff7a1a;--bg:#10161d"><span class="badge">НОВИНКА</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#boot"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">AG · SPEED</span><h3>Puma Future Ultimate</h3><p class="desc">Адаптивная посадка и креативность в каждом движении.</p><div class="prow"><span class="price">18 990 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="fg kids"><div class="card-img" style="--c1:#ff5a1f;--c2:#141414;--bg:#1a1410"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#boot"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">FG · SPEED</span><h3>Adidas X Crazyfast</h3><p class="desc">Сверхлёгкая модель для взрывных рывков. Есть детские размеры.</p><div class="prow"><span class="price">13 490 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="ic"><div class="card-img" style="--c1:#161616;--c2:#f2f2f2;--bg:#141414"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#boot"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">IC · INDOOR</span><h3>Nike Tiempo Legend 10</h3><p class="desc">Классика из мягкой кожи для зала и паркета.</p><div class="prow"><span class="price">13 990 ₽</span><button class="add">В корзину</button></div></div></article>
+</div></div></section>
+
+<section class="sec"><div class="container">
+  <div class="promo">
+    <div><h3>СКИДКА -15% НА ПЕРВЫЙ ЗАКАЗ</h3><p>Подпишитесь на рассылку и получите промокод на первую покупку оригинальной экипировки.</p></div>
+    <form class="subscribe-form"><input type="email" placeholder="Ваш email" required><button class="btn btn-grn">Получить код</button></form>
+  </div>
+</div></section>
+
+<footer class="footer"><div class="container">
+  <div class="fgrid">
+    <div><a class="logo" href="index.html"><span class="mark">G</span> GoalScore</a><p>Магазин профессиональной футбольной экипировки. Только оригинал от мировых брендов с быстрой доставкой по всей России.</p></div>
+    <div><h4>МАГАЗИН</h4><a href="boots.html">Все бутсы</a><a href="equipment.html">Новые поступления</a><a href="balls.html">Мячи</a><a href="accessories.html">Аксессуары</a></div>
+    <div><h4>КОМПАНИЯ</h4><a href="contacts.html">О нас</a><a href="contacts.html">Наши бренды</a><a href="contacts.html">Контакты</a></div>
+    <div><h4>ПОДДЕРЖКА</h4><a href="contacts.html">Доставка и оплата</a><a href="contacts.html">Обмен и возврат</a><a href="contacts.html#faq">FAQ</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 GOALSCORE. Все права защищены.</span><span>Политика конфиденциальности · Пользовательское соглашение</span></div>
+</div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
