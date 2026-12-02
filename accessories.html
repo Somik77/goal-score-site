@@ -1,1 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoalScore — Каталог аксессуаров</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="container top-in">
+  <a class="logo" href="index.html"><span class="mark">G</span> GOALSCORE</a>
+  <nav class="main">
+    <a href="index.html">Главная</a>
+    <a href="boots.html">Бутсы</a>
+    <a href="equipment.html">Экипировка</a>
+    <a href="balls.html">Мячи</a>
+    <a href="accessories.html" class="active">Аксессуары</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
+  <button class="search-toggle" title="Поиск">🔍</button>
+  <button class="cart-btn">🛒 Корзина <b class="cart-count">0</b></button>
+</div>
+<div class="container search-box" hidden><input class="search-input" placeholder="Поиск по аксессуарам..."></div>
+</header>
 
+<section class="phead"><div class="container">
+  <span class="overline">ФУТБОЛЬНЫЕ АКСЕССУАРЫ</span>
+  <h1>Каталог аксессуаров</h1>
+  <div class="filters">
+    <button class="fbtn active" data-f="all">Все</button>
+    <button class="fbtn" data-f="nasosy">Насосы</button>
+    <button class="fbtn" data-f="igly">Иглы для насоса</button>
+    <button class="fbtn" data-f="esp">Эспандеры</button>
+    <button class="fbtn" data-f="tool">Инструменты</button>
+    <button class="fbtn" data-f="set">Наборы</button>
+  </div>
+</div></section>
+
+<section><div class="container"><div class="grid">
+  <article class="card" data-cat="nasosy"><div class="card-img" style="--c1:#2ce04c;--bg:#101210"><span class="badge">НОВИНКА</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#pump-e"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">НАСОСЫ</span><h3>Электрический насос Pro</h3><div class="prow"><span class="price">4 990 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="nasosy"><div class="card-img" style="--bg:#ececec"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#pump-h"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">НАСОСЫ</span><h3>Ручной насос Classic</h3><div class="prow"><span class="price">1 490 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="igly"><div class="card-img" style="--c1:#2ce04c;--bg:#101012"><span class="badge">ХИТ</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#needles"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">ИГЛЫ</span><h3>Иглы для насоса 5 шт.</h3><div class="prow"><span class="price">890 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="nasosy"><div class="card-img" style="--c1:#c9a15a;--bg:#101012"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#adapter"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">НАСОСЫ</span><h3>Адаптер для насоса</h3><div class="prow"><span class="price">590 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="tool"><div class="card-img" style="--bg:#101012"><span class="badge">НОВИНКА</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#gauge"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">ИНСТРУМЕНТЫ</span><h3>Манометр для мяча</h3><div class="prow"><span class="price">1 190 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="igly set"><div class="card-img" style="--bg:#101012"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#case"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">НАБОРЫ</span><h3>Набор игл в кейсе</h3><div class="prow"><span class="price">1 290 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="esp"><div class="card-img" style="--c1:#2ce04c;--bg:#101012"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#bands"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">ЭСПАНДЕРЫ</span><h3>Эспандер для мяча</h3><div class="prow"><span class="price">490 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="tool"><div class="card-img" style="--bg:#101012"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#key"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">ИНСТРУМЕНТЫ</span><h3>Ключ для клапана</h3><div class="prow"><span class="price">390 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="set nasosy"><div class="card-img" style="--c1:#2ce04c;--bg:#101012"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#kit-p"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">НАБОРЫ</span><h3>Комплект для накачки</h3><div class="prow"><span class="price">2 490 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="nasosy"><div class="card-img" style="--c1:#2ce04c;--bg:#101210"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#pump-e"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">НАСОСЫ</span><h3>Электрический насос Pro</h3><div class="prow"><span class="price">4 990 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="nasosy"><div class="card-img" style="--bg:#ececec"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#pump-h"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">НАСОСЫ</span><h3>Ручной насос Classic</h3><div class="prow"><span class="price">1 490 ₽</span><button class="add">В корзину</button></div></div></article>
+  <article class="card" data-cat="igly"><div class="card-img" style="--c1:#2ce04c;--bg:#101012"><span class="badge">ХИТ</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#needles"/></svg><button class="qadd">+</button></div><div class="card-body"><span class="tag">ИГЛЫ</span><h3>Иглы для насоса 5 шт.</h3><div class="prow"><span class="price">890 ₽</span><button class="add">В корзину</button></div></div></article>
+</div></div></section>
+
+<section class="sec"><div class="container">
+  <div class="promo">
+    <div><h3>СКИДКА -15% НА АКСЕССУАРЫ</h3><p>Подпишитесь на рассылку и получите промокод на первую покупку футбольных аксессуаров.</p></div>
+    <form class="subscribe-form"><input type="email" placeholder="Ваш email" required><button class="btn btn-grn">Получить код</button></form>
+  </div>
+</div></section>
+
+<footer class="footer"><div class="container">
+  <div class="fgrid">
+    <div><a class="logo" href="index.html"><span class="mark">G</span> GoalScore</a><p>Магазин профессиональной футбольной экипировки. Только оригинал от мировых брендов с быстрой доставкой по всей России.</p></div>
+    <div><h4>МАГАЗИН</h4><a href="boots.html">Все бутсы</a><a href="equipment.html">Новые поступления</a><a href="balls.html">Мячи</a><a href="accessories.html">Аксессуары</a></div>
+    <div><h4>КОМПАНИЯ</h4><a href="contacts.html">О нас</a><a href="contacts.html">Наши бренды</a><a href="contacts.html">Контакты</a></div>
+    <div><h4>ПОДДЕРЖКА</h4><a href="contacts.html">Доставка и оплата</a><a href="contacts.html">Обмен и возврат</a><a href="contacts.html#faq">FAQ</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 GOALSCORE. Все права защищены.</span><span>Политика конфиденциальности · Пользовательское соглашение</span></div>
+</div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
