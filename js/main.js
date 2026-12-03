@@ -3,15 +3,29 @@ const OWNER_EMAIL = 'vlad.somov.18@inbox.ru';
 const MAIL_ENDPOINT = 'https://formsubmit.co/ajax/' + OWNER_EMAIL;
 const PAGE = document.body.dataset.page || '';
 const SEARCH = document.body.dataset.search === '1';
-const WITH_FOOTER = document.body.dataset.footer === '1';
 
-const NAV = [
-  ['index.html','index','Главная'],
-  ['boots.html','boots','Бутсы'],
-  ['equipment.html','equipment','Экипировка'],
-  ['balls.html','balls','Мячи'],
-  ['accessories.html','accessories','Аксессуары']
-];
+const EXTRA_CSS = `
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:92vw;background:#151518;border-left:1px solid #232326;z-index:160;display:flex;flex-direction:column}
+.cd-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid #232326;font-weight:800;font-size:18px}
+.cd-close{background:none;border:none;color:#9ba1a6;font-size:22px;cursor:pointer}
+.cd-items{flex:1;overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
+.cd-empty{color:#9ba1a6;font-size:14px;text-align:center;margin-top:40px}
+.cd-item{background:#101013;border:1px solid #232326;border-radius:12px;padding:14px}
+.cd-item .nm{font-size:14px;font-weight:700;margin-bottom:8px}
+.cd-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cd-price{color:#9ba1a6;font-size:13px}
+.cd-qty{display:flex;align-items:center;gap:8px}
+.cd-qty button{width:26px;height:26px;border-radius:8px;border:1px solid #26272a;background:#17181a;color:#fff;cursor:pointer}
+.cd-sum{font-weight:800;font-size:14px;min-width:70px;text-align:right}
+.cd-del{background:none;border:none;color:#ff5a5a;font-size:18px;cursor:pointer;margin-left:6px}
+.cd-foot{padding:18px 22px;border-top:1px solid #232326;display:flex;flex-direction:column;gap:12px}
+.cd-total{display:flex;justify-content:space-between;font-size:16px}
+.cd-total b{color:#2ee54a}
+.cd-email{height:48px;background:#0d0e10;border:1px solid #232326;border-radius:10px;padding:0 14px;color:#fff;outline:none}
+.cd-checkout{height:52px;border:none;border-radius:999px;background:#2ee54a;color:#0a2b12;font-weight:800;cursor:pointer}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#2ee54a;color:#0a2b12;font-weight:800;padding:12px 24px;border-radius:999px;opacity:0;transition:.3s;z-index:300}
+#toast.show{transform:translate(-50%,0);opacity:1}`;
 
 const SPRITE = `
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -33,6 +47,13 @@ const SPRITE = `
 <symbol id="map" viewBox="0 0 900 380"><rect width="900" height="380" fill="#0c100c"/><g stroke="#1d3a1d" stroke-width="3" fill="none"><path d="M0 60h900M0 140h900M0 220h900M0 300h900"/><path d="M120 0v380M300 0v380M480 0v380M660 0v380M820 0v380"/></g><g stroke="#2ee54a" stroke-width="5" fill="none" opacity=".8"><path d="M0 250c140-40 240 20 380-30s260-10 520-60"/><path d="M430 0c-20 120 40 200 20 380"/><path d="M0 120c200 30 420-40 900 40"/></g><circle cx="450" cy="180" r="70" fill="#2ee54a" opacity=".12"/><circle cx="450" cy="180" r="34" fill="#2ee54a" opacity=".18"/><path d="M450 150c-16 0-26 12-26 26 0 20 26 44 26 44s26-24 26-44c0-14-10-26-26-26z" fill="#2ee54a"/><circle cx="450" cy="176" r="9" fill="#0c100c"/><rect x="486" y="150" width="150" height="34" rx="6" fill="#0c100c" stroke="#2ee54a"/><text x="561" y="172" text-anchor="middle" font-family="Arial" font-size="16" fill="#eaffe9">ул. Горького 166</text></symbol>
 </svg>`;
 
+const NAV = [
+  ['index.html','index','Главная'],
+  ['boots.html','boots','Бутсы'],
+  ['equipment.html','equipment','Экипировка'],
+  ['balls.html','balls','Мячи'],
+  ['accessories.html','accessories','Аксессуары']
+];
 const HEADER = `<header class="header"><div class="container header-in">
 <a class="logo" href="index.html"><span class="logo-mark">G</span>GOALSCORE</a>
 <nav class="nav">${NAV.map(([f,k,t]) => `<a href="${f}"${k===PAGE?' class="active"':''}>${t}</a>`).join('')}</nav>
@@ -61,42 +82,53 @@ const DRAWER_HTML = `
   </div>
 </aside>`;
 
-const EXTRA_CSS = `
-.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150}
-.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:92vw;background:#151518;border-left:1px solid #232326;z-index:160;display:flex;flex-direction:column}
-.cd-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid #232326;font-weight:800;font-size:18px}
-.cd-close{background:none;border:none;color:#9ba1a6;font-size:22px;cursor:pointer}
-.cd-items{flex:1;overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
-.cd-empty{color:#9ba1a6;font-size:14px;text-align:center;margin-top:40px}
-.cd-item{background:#101013;border:1px solid #232326;border-radius:12px;padding:14px}
-.cd-item .nm{font-size:14px;font-weight:700;margin-bottom:8px}
-.cd-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cd-price{color:#9ba1a6;font-size:13px}
-.cd-qty{display:flex;align-items:center;gap:8px}
-.cd-qty button{width:26px;height:26px;border-radius:8px;border:1px solid #26272a;background:#17181a;color:#fff;cursor:pointer}
-.cd-sum{font-weight:800;font-size:14px;min-width:70px;text-align:right}
-.cd-del{background:none;border:none;color:#ff5a5a;font-size:18px;cursor:pointer;margin-left:6px}
-.cd-foot{padding:18px 22px;border-top:1px solid #232326;display:flex;flex-direction:column;gap:12px}
-.cd-total{display:flex;justify-content:space-between;font-size:16px}
-.cd-total b{color:#2ee54a}
-.cd-email{height:48px;background:#0d0e10;border:1px solid #232326;border-radius:10px;padding:0 14px;color:#fff;outline:none}
-.cd-checkout{height:52px;border:none;border-radius:999px;background:#2ee54a;color:#0a2b12;font-weight:800;cursor:pointer}
-#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#2ee54a;color:#0a2b12;font-weight:800;padding:12px 24px;border-radius:999px;opacity:0;transition:.3s;z-index:300}
-#toast.show{transform:translate(-50%,0);opacity:1}`;
-
 function boot(){
-  document.head.insertAdjacentHTML('beforeend', '<style>' + EXTRA_CSS + '</style>');
-  document.body.insertAdjacentHTML('afterbegin', SPRITE + HEADER);
-  document.body.insertAdjacentHTML('beforeend', (WITH_FOOTER ? FOOTER_HTML : '') + DRAWER_HTML);
+  /* стили корзины и тоста — добавляются, ничего не перезаписывают */
+  if (!document.getElementById('gs-extra-css'))
+    document.head.insertAdjacentHTML('beforeend', '<style id="gs-extra-css">' + EXTRA_CSS + '</style>');
 
-  /* ---- почта ---- */
+  /* спрайт товаров — только если его ещё нет */
+  if (!document.getElementById('boot'))
+    document.body.insertAdjacentHTML('afterbegin', SPRITE);
+
+  /* шапка/футер — только если их нет в странице (старые версии не ломаются) */
+  if (!document.querySelector('.header'))
+    document.body.insertAdjacentHTML('afterbegin', HEADER);
+  if (document.body.dataset.footer === '1' && !document.querySelector('.footer'))
+    document.body.insertAdjacentHTML('beforeend', FOOTER_HTML);
+
+  /* корзина-панель — один раз */
+  if (!document.getElementById('cd-drawer'))
+    document.body.insertAdjacentHTML('beforeend', DRAWER_HTML);
+
+  /* ===== ЗАМЕНА КОНТАКТОВ ВЕЗДЕ, НЕ ТРОГАЯ ФАЙЛЫ ===== */
+  (function(){
+    const MAP = [
+      ['+7 (812) 600-32-08', '+79316005358'],
+      ['+7 (931) 600-53-58', '+79316005358'],
+      ['help@score360-shop.ru', 'vlad.somov.18@inbox.ru'],
+      ['mail.score-3@yandex.ru', 'vlad.somov.18@inbox.ru'],
+      ['Горького 186', 'Горького 166'],
+      ['Горького, 186', 'Горького, 166']
+    ];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(nd => {
+      let t = nd.nodeValue, ch = false;
+      MAP.forEach(([a,b]) => { if (t.includes(a)) { t = t.split(a).join(b); ch = true; } });
+      if (ch) nd.nodeValue = t;
+    });
+  })();
+
+  /* ===== ПОЧТА: реальная отправка писем ===== */
   function sendMail(data){
     return fetch(MAIL_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) })
       .then(r => r.ok).catch(() => false);
   }
-  function toast(m){ let t = document.getElementById('toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2500); }
+  function toast(m){ let t = document.getElementById('toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3000); }
 
-  /* ---- корзина ---- */
+  /* ===== КОРЗИНА: добавить / изменить количество / удалить ===== */
   let items = [];
   try { items = JSON.parse(localStorage.getItem('gs_items') || '[]'); } catch(e){ items = []; }
   const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
@@ -119,7 +151,7 @@ function boot(){
   function save(){
     localStorage.setItem('gs_items', JSON.stringify(items));
     localStorage.setItem('gs_cart', count());
-    document.querySelectorAll('.cart-count').forEach(el => el.textContent = count());
+    document.querySelectorAll('.cart-count, #cart-count').forEach(el => el.textContent = count());
     renderDrawer();
   }
   const openDrawer = () => { renderDrawer(); document.getElementById('cd-overlay').hidden = false; document.getElementById('cd-drawer').hidden = false; };
@@ -145,31 +177,55 @@ function boot(){
   });
   save();
 
-  /* ---- клики: корзина, добавить, фильтры, поиск ---- */
+  /* ===== ПОДКАТЕГОРИИ: если на странице нет фильтров — создать их из товаров ===== */
+  (function(){
+    const grid = document.querySelector('.grid'); if (!grid) return;
+    const cards = [...grid.querySelectorAll('.card')];
+    cards.forEach(c => {
+      if (!c.dataset.cat) {
+        const tag = c.querySelector('.tag');
+        if (tag) c.dataset.cat = tag.textContent.trim().toLowerCase().replace(/[^a-zа-я0-9]+/gi,'-');
+      }
+    });
+    if (!document.querySelector('.fbtn')) {
+      const cats = [];
+      cards.forEach(c => (c.dataset.cat || '').split(' ').forEach(k => { if (k && !cats.includes(k)) cats.push(k); }));
+      if (cats.length) {
+        const wrap = document.createElement('div');
+        wrap.className = 'filters';
+        wrap.style.margin = '20px 0 0';
+        wrap.innerHTML = '<button class="fbtn active" data-f="all">Все</button>' +
+          cats.map(k => `<button class="fbtn" data-f="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('');
+        grid.parentNode.insertBefore(wrap, grid);
+      }
+    }
+  })();
+
+  /* ===== КЛИКИ: корзина, добавление товаров, фильтры, поиск ===== */
   document.addEventListener('click', e => {
     if (e.target.closest('.cart')) { openDrawer(); return; }
-    const add = e.target.closest('.add');
+    const add = e.target.closest('.add, .qadd');
     if (add) {
       if (add.classList.contains('ghost')) { toast('Полная карточка товара появится в демо-версии'); return; }
       const card = add.closest('.card'); if (!card) return;
       const name = card.querySelector('h3').textContent.trim();
-      const price = parseInt(card.querySelector('.price').textContent.replace(/\D/g,''), 10) || 0;
+      const price = parseInt((card.querySelector('.price') || {}).textContent?.replace(/\D/g,'') || '0', 10);
       const found = items.find(i => i.name === name);
       if (found) found.qty++; else items.push({ name, price, qty:1 });
-      save(); toast('✓ «' + name + '» в корзине');
+      save(); toast('✓ «' + name + '» добавлен в корзину');
       return;
     }
     const f = e.target.closest('.fbtn');
     if (f) {
-      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      f.closest('.filters').querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
       f.classList.add('active');
       const cat = f.dataset.f; let shown = 0;
-      document.querySelectorAll('.card').forEach(c => {
+      document.querySelectorAll('.grid .card').forEach(c => {
         const ok = cat === 'all' || (c.dataset.cat || '').split(' ').includes(cat);
         c.style.display = ok ? '' : 'none'; if (ok) shown++;
       });
       let empty = document.querySelector('.empty');
-      if (!shown) { if (!empty) { empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'Ничего не найдено в этой подкатегории'; const g = document.querySelector('.grid'); if (g) g.after(empty); } }
+      if (!shown) { if (!empty) { empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'Ничего не найдено в этой подкатегории'; document.querySelector('.grid').after(empty); } }
       else if (empty) empty.remove();
     }
     if (e.target.closest('.search-toggle')) {
@@ -177,7 +233,7 @@ function boot(){
     }
   });
 
-  /* ---- формы: подписка с кодом и контакты ---- */
+  /* ===== ФОРМЫ: подписка с кодом GOAL15 и обратная связь ===== */
   document.addEventListener('submit', e => {
     const form = e.target;
     if (form.classList.contains('subscribe-form') || form.id === 'subscribe') {
@@ -186,7 +242,7 @@ function boot(){
       if (!email.includes('@')) { toast('Укажите email'); return; }
       sendMail({ _subject:'Подписка GoalScore (промокод)', _template:'table', 'Email подписчика':email, 'Промокод':'GOAL15',
         _autoresponse:'Спасибо за подписку! Ваш промокод на скидку 15%: GOAL15. Введите его при первом заказе в магазине GoalScore.' })
-        .then(ok => toast(ok ? '✓ Код GOAL15 отправлен на ' + email : '✓ Код GOAL15 активирован для ' + email));
+        .then(ok => toast(ok ? '✓ Код GOAL15 отправлен на ' + email + ' (проверьте почту)' : '✓ Ваш код: GOAL15 (письмо придёт после активации почты)'));
       form.reset();
       return;
     }
@@ -194,20 +250,21 @@ function boot(){
       e.preventDefault();
       const vals = [...form.querySelectorAll('input, select, textarea')].map(el => el.value);
       sendMail({ _subject:'Обращение с сайта GoalScore', _template:'table', 'Имя':vals[0], 'Email':vals[1], 'Тема':vals[2], 'Сообщение':vals[3],
-        _autoresponse:'Мы получили ваше сообщение и ответим в течение 15 минут. Команда GoalScore.' })
+        _autoresponse:'Мы получили ваше сообщение и ответим в течение 15 минут. Команда GoalScore, тел. +79316005358.' })
         .then(ok => toast(ok ? '✓ Сообщение отправлено!' : '✓ Сообщение сохранено'));
       form.reset();
     }
   });
 
+  /* поиск, если есть на странице */
   document.addEventListener('input', e => {
     if (e.target.classList.contains('search-input')) {
       const q = e.target.value.toLowerCase();
-      document.querySelectorAll('.card').forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none');
+      document.querySelectorAll('.grid .card').forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none');
     }
   });
 
-  /* ---- фото на главной ---- */
+  /* фото на главной, если есть */
   const p = document.getElementById('store-photo');
   if (p) {
     const paths = ['store.jpg','Изображения/store.jpg','images/store.jpg','store.png','Изображения/store.png','images/store.png','store.jpeg','images/store.jpeg','store.webp','images/store.webp'];
