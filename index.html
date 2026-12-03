@@ -8,8 +8,10 @@
 :root{--bg:#0a0a0a;--panel:#151518;--line:#232326;--txt:#ffffff;--mut:#9ba1a6;--grn:#2ee54a;--blue:#1d9bf0;--gray:#8b8b8b}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI',Arial,'Helvetica Neue',sans-serif}
-a{text-decoration:none;color:inherit}button{font-family:inherit}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
 .container{width:min(1586px,100% - 48px);margin-inline:auto}
+/* ШАПКА */
 .header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid #1c1c1e}
 .header-in{height:97px;display:flex;align-items:center}
 .logo{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:800;letter-spacing:.4px}
@@ -17,9 +19,10 @@ a{text-decoration:none;color:inherit}button{font-family:inherit}
 .nav{display:flex;gap:46px;margin:0 auto}
 .nav a{color:#b9bdc1;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
 .nav a.active{color:var(--grn)}
-.nav a:hover{color:var(--grn}
+.nav a:hover{color:var(--grn)}
 .cart{display:flex;align-items:center;gap:10px;background:#17181a;border:1px solid #26272a;border-radius:999px;padding:9px 12px 9px 16px;font-size:14px;color:#fff;cursor:pointer}
 .cart b{width:22px;height:22px;border-radius:50%;background:var(--grn);color:#0a2b12;font-size:12px;font-weight:800;display:grid;place-items:center}
+/* ГЕРОЙ */
 .hero{padding-top:89px;background:radial-gradient(640px 420px at 16% 32%,rgba(46,229,74,.10),transparent 65%)}
 .hero-in{display:grid;grid-template-columns:1fr 792px;gap:60px;align-items:center}
 .badge{display:inline-block;background:#173a1c;color:var(--grn);border-radius:6px;padding:8px 16px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
@@ -36,6 +39,7 @@ h1 .grn{color:var(--grn)}
 .stats span{display:block;color:var(--mut);font-size:13px;margin-top:6px}
 .hero-art{width:792px;height:420px;border-radius:8px;overflow:hidden;background:#101210}
 .hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+/* КОЛЛЕКЦИИ */
 .sec{margin-top:140px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px}
 .overline{color:var(--grn);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:14px}
@@ -55,6 +59,7 @@ h2{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
 .col.hot .go span{color:var(--grn)}
 .go i{width:40px;height:40px;border-radius:50%;background:#232326;color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px}
 .col.hot .go i{background:#123018;color:var(--grn)}
+/* ПРОМО */
 .promo-wrap{margin:70px 0 90px}
 .promo{background:var(--panel);border-radius:16px;padding:38px 40px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .promo h3{font-size:24px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
@@ -63,6 +68,7 @@ h2{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
 .promo input{width:340px;height:56px;background:#0d0e10;border:1px solid var(--line);border-radius:10px;padding:0 18px;color:#fff;font-size:14px;outline:none}
 .promo input::placeholder{color:#6b7076}
 .promo button{height:56px;padding:0 30px;border:none;border-radius:10px;background:var(--grn);color:#0a2b12;font-size:14px;font-weight:800;cursor:pointer}
+/* АДАПТИВ */
 @media(max-width:1400px){.hero-in{grid-template-columns:1fr 46%}.hero-art{width:100%}}
 @media(max-width:1100px){.hero-in{grid-template-columns:1fr}.hero-art{height:340px}h1{font-size:64px}.cols{grid-template-columns:repeat(2,1fr)}.nav{gap:24px}}
 @media(max-width:700px){h1{font-size:44px}.cols{grid-template-columns:1fr}.nav{display:none}.promo form{flex-direction:column}.promo input{width:100%}.stats{gap:30px}}
@@ -105,21 +111,49 @@ h2{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
 
 <section class="sec"><div class="container">
   <div class="sec-head">
-    <div><div class="overline">Категории товаров</div><h2>Исследуй наши коллекции</h2></div>
-    <div class="arrows"><button class="arrow prev" type="button">←</button><button class="arrow next" type="button">→</button></div>
+    <div>
+      <div class="overline">Категории товаров</div>
+      <h2>Исследуй наши коллекции</h2>
+    </div>
+    <div class="arrows">
+      <button class="arrow prev" type="button" aria-label="Назад">←</button>
+      <button class="arrow next" type="button" aria-label="Вперёд">→</button>
+    </div>
   </div>
   <div class="cols">
-    <a class="col hot" href="boots.html"><h3>Бутсы</h3><p>Профессиональные бутсы для всех типов покрытий: FG, AG, SG, TF, IC.</p><span class="go"><span>Перейти</span><i>›</i></span></a>
-    <a class="col" href="equipment.html"><h3>Экипировка</h3><p>Технологичная тренировочная и игровая форма для комфорта на поле.</p><span class="go"><span>Перейти</span><i>›</i></span></a>
-    <a class="col" href="balls.html"><h3>Мячи</h3><p>Официальные игровые и прочные тренировочные мячи стандартов FIFA.</p><span class="go"><span>Перейти</span><i>›</i></span></a>
-    <a class="col" href="accessories.html"><h3>Аксессуары</h3><p>Щитки, гетры, сумки и средства ухода за спортивной экипировкой.</p><span class="go"><span>Перейти</span><i>›</i></span></a>
+    <a class="col hot" href="boots.html">
+      <h3>Бутсы</h3>
+      <p>Профессиональные бутсы для всех типов покрытий: FG, AG, SG, TF, IC.</p>
+      <span class="go"><span>Перейти</span><i>›</i></span>
+    </a>
+    <a class="col" href="equipment.html">
+      <h3>Экипировка</h3>
+      <p>Технологичная тренировочная и игровая форма для комфорта на поле.</p>
+      <span class="go"><span>Перейти</span><i>›</i></span>
+    </a>
+    <a class="col" href="balls.html">
+      <h3>Мячи</h3>
+      <p>Официальные игровые и прочные тренировочные мячи стандартов FIFA.</p>
+      <span class="go"><span>Перейти</span><i>›</i></span>
+    </a>
+    <a class="col" href="accessories.html">
+      <h3>Аксессуары</h3>
+      <p>Щитки, гетры, сумки и средства ухода за спортивной экипировкой.</p>
+      <span class="go"><span>Перейти</span><i>›</i></span>
+    </a>
   </div>
 </div></section>
 
 <section class="promo-wrap"><div class="container">
   <div class="promo">
-    <div><h3>Скидка -15% на первый заказ</h3><p>Подпишись на наши новости и получи промокод на первую покупку оригинальной экипировки.</p></div>
-    <form id="subscribe"><input type="email" placeholder="Ваш email" required><button type="submit">Получить код</button></form>
+    <div>
+      <h3>Скидка -15% на первый заказ</h3>
+      <p>Подпишись на наши новости и получи промокод на первую покупку оригинальной экипировки.</p>
+    </div>
+    <form id="subscribe">
+      <input type="email" placeholder="Ваш email" required>
+      <button type="submit">Получить код</button>
+    </form>
   </div>
 </div></section>
 
