@@ -1,72 +1,37 @@
-/* ========== 1. SVG-СПРАЙТ: все "фото" дизайна ========== */
+/* SVG-спрайт: карточки товаров в стиле титульного листа */
 const SPRITE = `
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs><radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="#fff" stop-opacity=".25"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-<symbol id="boot" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="150" r="150" fill="url(#glow)"/><ellipse cx="200" cy="248" rx="140" ry="12" fill="#000" opacity=".5"/><path d="M62 208c8-46 46-88 86-92 34-3 50 22 84 36 38 16 84 20 104 34 15 10 15 26 3 32H78c-15 0-19-4-16-10z" fill="var(--c1,#2ce04c)"/><path d="M148 116c34-3 50 22 84 36 38 16 84 20 104 34 15 10 15 26 3 32H236c14-34-26-70-88-102z" fill="#000" opacity=".16"/><path d="M100 152l38 24m-22-38l42 28m-24-40l46 30" stroke="var(--c2,#0c0c0c)" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M212 168c40 15 88 18 124 26" stroke="var(--c2,#0c0c0c)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M60 214h286c12 0 14 16 1 20H76c-14 0-20-12-16-20z" fill="var(--c3,#0c0c0c)"/></symbol>
+<symbol id="boot" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="150" r="150" fill="url(#glow)"/><ellipse cx="200" cy="248" rx="140" ry="12" fill="#000" opacity=".5"/><path d="M62 208c8-46 46-88 86-92 34-3 50 22 84 36 38 16 84 20 104 34 15 10 15 26 3 32H78c-15 0-19-4-16-10z" fill="var(--c1,#2ee54a)"/><path d="M148 116c34-3 50 22 84 36 38 16 84 20 104 34 15 10 15 26 3 32H236c14-34-26-70-88-102z" fill="#000" opacity=".16"/><path d="M100 152l38 24m-22-38l42 28m-24-40l46 30" stroke="var(--c2,#0c0c0c)" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M212 168c40 15 88 18 124 26" stroke="var(--c2,#0c0c0c)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M60 214h286c12 0 14 16 1 20H76c-14 0-20-12-16-20z" fill="var(--c3,#0c0c0c)"/></symbol>
 <symbol id="ball" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="150" r="140" fill="url(#glow)"/><ellipse cx="200" cy="252" rx="86" ry="11" fill="#000" opacity=".5"/><circle cx="200" cy="148" r="86" fill="var(--c1,#f4f4f4)"/><path d="M200 96l33 25-13 39h-40l-13-39z" fill="var(--c2,#151515)"/><path d="M200 62a86 86 0 0 1 50 16l-16 22-34-11z" fill="var(--c2,#151515)"/><path d="M200 62a86 86 0 0 0-50 16l16 22 34-11z" fill="var(--c2,#151515)"/><path d="M131 190a86 86 0 0 0 42 40l9-27-25-21z" fill="var(--c2,#151515)"/><path d="M269 190a86 86 0 0 1-42 40l-9-27 25-21z" fill="var(--c2,#151515)"/><path d="M146 96a86 86 0 0 0-30 62l28-6 8-34z" fill="var(--c2,#151515)" opacity=".85"/><path d="M254 96a86 86 0 0 1 30 62l-28-6-8-34z" fill="var(--c2,#151515)" opacity=".85"/><circle cx="172" cy="120" r="26" fill="#fff" opacity=".18"/></symbol>
-<symbol id="shirt" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#f3f3f3)"/><path d="M154 62l-62 30 24 48 26-12v116h116V128l26 12 24-48-62-30c-12 16-40 16-52 0z" fill="var(--c1,#b3202c)"/><path d="M154 62c12 16 40 16 52 0" fill="none" stroke="#00000055" stroke-width="6"/><path d="M142 128v116h116V128" fill="#fff" opacity=".06"/></symbol>
-<symbol id="shorts" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#f3f3f3)"/><path d="M136 74h128l20 148h-58l-26-84-26 84h-58z" fill="var(--c1,#161616)"/><path d="M136 74h128v20H136z" fill="#00000033"/><path d="M200 94v128" stroke="#00000022" stroke-width="5"/></symbol>
-<symbol id="kit" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#f3f3f3)"/><path d="M120 66l-44 22 17 34 18-8v86h82v-86l18 8 17-34-44-22c-9 12-28 12-37 0z" fill="var(--c1,#1e63c4)"/><path d="M120 66c9 12 28 12 37 0" fill="none" stroke="#00000055" stroke-width="5"/><path d="M252 96h92l14 106h-41l-19-60-19 60h-41z" fill="var(--c2,#1e63c4)"/><path d="M252 96h92v14h-92z" fill="#00000033"/></symbol>
-<symbol id="pump-e" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="150" r="140" fill="url(#glow)"/><rect x="150" y="70" width="100" height="150" rx="18" fill="#1d1f22"/><rect x="166" y="88" width="68" height="40" rx="6" fill="var(--c1,#2ce04c)"/><rect x="166" y="140" width="68" height="10" rx="5" fill="#3a3d42"/><rect x="166" y="158" width="46" height="10" rx="5" fill="#3a3d42"/><circle cx="200" cy="196" r="12" fill="var(--c1,#2ce04c)"/><path d="M250 100c60 10 70 60 40 96" stroke="#0c0c0c" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="140" y="224" width="120" height="12" rx="6" fill="#000" opacity=".5"/></symbol>
-<symbol id="pump-h" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#ececec)"/><rect x="188" y="60" width="24" height="150" rx="10" fill="#c9ccd1"/><rect x="150" y="46" width="100" height="16" rx="8" fill="#20232a"/><rect x="176" y="204" width="48" height="26" rx="8" fill="#20232a"/><rect x="150" y="228" width="100" height="12" rx="6" fill="#20232a"/><rect x="196" y="70" width="8" height="130" fill="#fff" opacity=".5"/><path d="M212 90c40 6 46 40 26 66" stroke="#20232a" stroke-width="8" fill="none"/></symbol>
-<symbol id="needles" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><g stroke="#d7dadd" stroke-width="6" stroke-linecap="round"><path d="M120 90v120"/><path d="M152 84v126"/><path d="M184 80v130"/><path d="M216 80v130"/><path d="M248 84v126"/><path d="M280 90v120"/></g><g fill="var(--c1,#2ce04c)"><rect x="114" y="70" width="12" height="26" rx="6"/><rect x="146" y="64" width="12" height="26" rx="6"/><rect x="178" y="60" width="12" height="26" rx="6"/><rect x="210" y="60" width="12" height="26" rx="6"/><rect x="242" y="64" width="12" height="26" rx="6"/><rect x="274" y="70" width="12" height="26" rx="6"/></g><rect x="100" y="222" width="200" height="12" rx="6" fill="#000" opacity=".5"/></symbol>
-<symbol id="adapter" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="150" r="120" fill="url(#glow)"/><path d="M150 170l90-40 20 44-90 40z" fill="#b9bdc4"/><path d="M240 130l26-12 14 30-26 12z" fill="var(--c1,#c9a15a)"/><path d="M150 170l-24 10 14 30 24-10z" fill="#8f939a"/><rect x="120" y="224" width="160" height="12" rx="6" fill="#000" opacity=".5"/></symbol>
-<symbol id="gauge" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="140" r="70" fill="#e8eaec"/><circle cx="200" cy="140" r="70" fill="none" stroke="#20232a" stroke-width="10"/><path d="M200 140l34-30" stroke="#d0342c" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="140" r="8" fill="#20232a"/><rect x="188" y="206" width="24" height="34" rx="8" fill="#20232a"/><rect x="140" y="244" width="120" height="10" rx="5" fill="#000" opacity=".5"/></symbol>
-<symbol id="case" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><path d="M110 120l180-24 16 96-180 24z" fill="#23262b"/><path d="M110 120l180-24-6-34-180 24z" fill="#171a1e"/><g stroke="#d7dadd" stroke-width="5" stroke-linecap="round"><path d="M150 116l8 60"/><path d="M180 112l8 60"/><path d="M210 108l8 60"/><path d="M240 104l8 60"/></g><rect x="120" y="230" width="160" height="10" rx="5" fill="#000" opacity=".5"/></symbol>
-<symbol id="bands" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><path d="M110 110c60 40 120 40 180 80" stroke="var(--c1,#2ce04c)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M290 110c-60 40-120 40-180 80" stroke="var(--c1,#2ce04c)" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="110" cy="110" r="14" fill="#20232a"/><circle cx="290" cy="110" r="14" fill="#20232a"/><circle cx="110" cy="190" r="14" fill="#20232a"/><circle cx="290" cy="190" r="14" fill="#20232a"/></symbol>
-<symbol id="key" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><path d="M140 200l110-90" stroke="#b9bdc4" stroke-width="14" stroke-linecap="round"/><path d="M250 110l30-24" stroke="#20232a" stroke-width="26" stroke-linecap="round"/><path d="M140 200l-16 14" stroke="#d7dadd" stroke-width="8" stroke-linecap="round"/><rect x="120" y="230" width="160" height="10" rx="5" fill="#000" opacity=".5"/></symbol>
-<symbol id="kit-p" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="170" cy="130" r="46" fill="#e8eaec" stroke="#20232a" stroke-width="8"/><path d="M170 130l22-20" stroke="#d0342c" stroke-width="5" stroke-linecap="round"/><path d="M216 150c60 10 66 60 20 78-40 16-90 6-96-24" stroke="var(--c1,#2ce04c)" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="120" y="238" width="160" height="10" rx="5" fill="#000" opacity=".5"/></symbol>
-<symbol id="store" viewBox="0 0 640 420"><rect width="640" height="420" fill="#0e1013"/><rect x="40" y="40" width="560" height="330" rx="10" fill="#15181c"/><rect x="70" y="70" width="500" height="70" rx="8" fill="#0c2a12" stroke="#2ce04c" stroke-width="3"/><text x="320" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" font-weight="700" fill="#2ce04c">GoalScore</text><rect x="70" y="160" width="230" height="180" rx="6" fill="#1b2126"/><rect x="340" y="160" width="110" height="180" rx="6" fill="#20262b"/><rect x="470" y="160" width="100" height="180" rx="6" fill="#1b2126"/><path d="M130 230l-20 10 8 16 12-6v40h36v-40l12 6 8-16-20-10c-4 6-12 6-16 0z" fill="#2ce04c"/><path d="M220 230l-20 10 8 16 12-6v40h36v-40l12 6 8-16-20-10c-4 6-12 6-16 0z" fill="#e8eaec"/><rect x="352" y="176" width="86" height="148" rx="4" fill="#0f1215"/><circle cx="428" cy="250" r="5" fill="#2ce04c"/><g fill="#262b30"><rect x="482" y="180" width="76" height="10"/><rect x="482" y="200" width="76" height="10"/><rect x="482" y="220" width="76" height="10"/></g><rect x="40" y="366" width="560" height="14" fill="#0a0c0e"/><circle cx="320" cy="210" r="180" fill="url(#glow)"/></symbol>
-<symbol id="map" viewBox="0 0 900 380"><rect width="900" height="380" fill="#0c100c"/><g stroke="#1d3a1d" stroke-width="3" fill="none"><path d="M0 60h900M0 140h900M0 220h900M0 300h900"/><path d="M120 0v380M300 0v380M480 0v380M660 0v380M820 0v380"/></g><g stroke="#2ce04c" stroke-width="5" fill="none" opacity=".8"><path d="M0 250c140-40 240 20 380-30s260-10 520-60"/><path d="M430 0c-20 120 40 200 20 380"/><path d="M0 120c200 30 420-40 900 40"/></g><g stroke="#2ce04c" stroke-width="2" fill="none" opacity=".35"><path d="M60 0l140 380M740 0L600 380M0 340l900-120"/></g><circle cx="450" cy="180" r="70" fill="#2ce04c" opacity=".12"/><circle cx="450" cy="180" r="34" fill="#2ce04c" opacity=".18"/><path d="M450 150c-16 0-26 12-26 26 0 20 26 44 26 44s26-24 26-44c0-14-10-26-26-26z" fill="#2ce04c"/><circle cx="450" cy="176" r="9" fill="#0c100c"/><rect x="486" y="150" width="150" height="34" rx="6" fill="#0c100c" stroke="#2ce04c"/><text x="561" y="172" text-anchor="middle" font-family="Arial" font-size="16" fill="#eaffe9">ул. Горького 186</text></symbol>
+<symbol id="shirt" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#f3f3f3)"/><path d="M154 62l-62 30 24 48 26-12v116h116V128l26 12 24-48-62-30c-12 16-40 16-52 0z" fill="var(--c1,#b3202c)"/><path d="M154 62c12 16 40 16 52 0" fill="none" stroke="#00000055" stroke-width="6"/></symbol>
+<symbol id="shorts" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#f3f3f3)"/><path d="M136 74h128l20 148h-58l-26-84-26 84h-58z" fill="var(--c1,#161616)"/><path d="M136 74h128v20H136z" fill="#00000033"/></symbol>
+<symbol id="kit" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#f3f3f3)"/><path d="M120 66l-44 22 17 34 18-8v86h82v-86l18 8 17-34-44-22c-9 12-28 12-37 0z" fill="var(--c1,#1e63c4)"/><path d="M252 96h92l14 106h-41l-19-60-19 60h-41z" fill="var(--c2,#1e63c4)"/><path d="M252 96h92v14h-92z" fill="#00000033"/></symbol>
+<symbol id="pump-e" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="150" r="140" fill="url(#glow)"/><rect x="150" y="70" width="100" height="150" rx="18" fill="#1d1f22"/><rect x="166" y="88" width="68" height="40" rx="6" fill="var(--c1,#2ee54a)"/><rect x="166" y="140" width="68" height="10" rx="5" fill="#3a3d42"/><rect x="166" y="158" width="46" height="10" rx="5" fill="#3a3d42"/><circle cx="200" cy="196" r="12" fill="var(--c1,#2ee54a)"/><path d="M250 100c60 10 70 60 40 96" stroke="#0c0c0c" stroke-width="10" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="pump-h" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#ececec)"/><rect x="188" y="60" width="24" height="150" rx="10" fill="#c9ccd1"/><rect x="150" y="46" width="100" height="16" rx="8" fill="#20232a"/><rect x="176" y="204" width="48" height="26" rx="8" fill="#20232a"/><rect x="150" y="228" width="100" height="12" rx="6" fill="#20232a"/><path d="M212 90c40 6 46 40 26 66" stroke="#20232a" stroke-width="8" fill="none"/></symbol>
+<symbol id="needles" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><g stroke="#d7dadd" stroke-width="6" stroke-linecap="round"><path d="M120 90v120"/><path d="M152 84v126"/><path d="M184 80v130"/><path d="M216 80v130"/><path d="M248 84v126"/><path d="M280 90v120"/></g><g fill="var(--c1,#2ee54a)"><rect x="114" y="70" width="12" height="26" rx="6"/><rect x="146" y="64" width="12" height="26" rx="6"/><rect x="178" y="60" width="12" height="26" rx="6"/><rect x="210" y="60" width="12" height="26" rx="6"/><rect x="242" y="64" width="12" height="26" rx="6"/><rect x="274" y="70" width="12" height="26" rx="6"/></g></symbol>
+<symbol id="adapter" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="150" r="120" fill="url(#glow)"/><path d="M150 170l90-40 20 44-90 40z" fill="#b9bdc4"/><path d="M240 130l26-12 14 30-26 12z" fill="var(--c1,#c9a15a)"/><path d="M150 170l-24 10 14 30 24-10z" fill="#8f939a"/></symbol>
+<symbol id="gauge" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="200" cy="140" r="70" fill="#e8eaec"/><circle cx="200" cy="140" r="70" fill="none" stroke="#20232a" stroke-width="10"/><path d="M200 140l34-30" stroke="#d0342c" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="140" r="8" fill="#20232a"/><rect x="188" y="206" width="24" height="34" rx="8" fill="#20232a"/></symbol>
+<symbol id="case" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><path d="M110 120l180-24 16 96-180 24z" fill="#23262b"/><path d="M110 120l180-24-6-34-180 24z" fill="#171a1e"/><g stroke="#d7dadd" stroke-width="5" stroke-linecap="round"><path d="M150 116l8 60"/><path d="M180 112l8 60"/><path d="M210 108l8 60"/><path d="M240 104l8 60"/></g></symbol>
+<symbol id="bands" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><path d="M110 110c60 40 120 40 180 80" stroke="var(--c1,#2ee54a)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M290 110c-60 40-120 40-180 80" stroke="var(--c1,#2ee54a)" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="110" cy="110" r="14" fill="#20232a"/><circle cx="290" cy="110" r="14" fill="#20232a"/><circle cx="110" cy="190" r="14" fill="#20232a"/><circle cx="290" cy="190" r="14" fill="#20232a"/></symbol>
+<symbol id="key" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><path d="M140 200l110-90" stroke="#b9bdc4" stroke-width="14" stroke-linecap="round"/><path d="M250 110l30-24" stroke="#20232a" stroke-width="26" stroke-linecap="round"/><path d="M140 200l-16 14" stroke="#d7dadd" stroke-width="8" stroke-linecap="round"/></symbol>
+<symbol id="kit-p" viewBox="0 0 400 300"><rect width="400" height="300" fill="var(--bg,#101012)"/><circle cx="170" cy="130" r="46" fill="#e8eaec" stroke="#20232a" stroke-width="8"/><path d="M170 130l22-20" stroke="#d0342c" stroke-width="5" stroke-linecap="round"/><path d="M216 150c60 10 66 60 20 78-40 16-90 6-96-24" stroke="var(--c1,#2ee54a)" stroke-width="10" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="map" viewBox="0 0 900 380"><rect width="900" height="380" fill="#0c100c"/><g stroke="#1d3a1d" stroke-width="3" fill="none"><path d="M0 60h900M0 140h900M0 220h900M0 300h900"/><path d="M120 0v380M300 0v380M480 0v380M660 0v380M820 0v380"/></g><g stroke="#2ee54a" stroke-width="5" fill="none" opacity=".8"><path d="M0 250c140-40 240 20 380-30s260-10 520-60"/><path d="M430 0c-20 120 40 200 20 380"/><path d="M0 120c200 30 420-40 900 40"/></g><circle cx="450" cy="180" r="70" fill="#2ee54a" opacity=".12"/><circle cx="450" cy="180" r="34" fill="#2ee54a" opacity=".18"/><path d="M450 150c-16 0-26 12-26 26 0 20 26 44 26 44s26-24 26-44c0-14-10-26-26-26z" fill="#2ee54a"/><circle cx="450" cy="176" r="9" fill="#0c100c"/><rect x="486" y="150" width="150" height="34" rx="6" fill="#0c100c" stroke="#2ee54a"/><text x="561" y="172" text-anchor="middle" font-family="Arial" font-size="16" fill="#eaffe9">ул. Горького 186</text></symbol>
 </svg>`;
+document.body.insertAdjacentHTML('afterbegin', SPRITE);
 
-/* ========== 2. ЕДИНЫЕ ШАПКА И ПОДВАЛ (все вкладки здесь) ========== */
-const PAGE = document.body.dataset.page || '';
-const SEARCH = document.body.dataset.search === '1';
-const NAV = [
-  ['index.html','index','Главная'],
-  ['boots.html','boots','Бутсы'],
-  ['equipment.html','equipment','Экипировка'],
-  ['balls.html','balls','Мячи'],
-  ['accessories.html','accessories','Аксессуары'],
-  ['about.html','about','О бренде'],
-  ['contacts.html','contacts','Контакты']
-];
-const HEADER = `<header class="top"><div class="container top-in">
-<a class="logo" href="index.html"><span class="mark">G</span> GOALSCORE</a>
-<nav class="main">${NAV.map(([f,k,t])=>`<a href="${f}"${k===PAGE?' class="active"':''}>${t}</a>`).join('')}</nav>
-${SEARCH?'<button class="search-toggle" title="Поиск">🔍</button>':''}
-<button class="cart-btn">🛒 Корзина <b class="cart-count">0</b></button>
-</div>${SEARCH?'<div class="container search-box" hidden><input class="search-input" placeholder="Поиск по каталогу..."></div>':''}</header>`;
-
-const FOOTER = `<footer class="footer"><div class="container">
-<div class="fgrid">
-<div><a class="logo" href="index.html"><span class="mark">G</span> GoalScore</a><p>Магазин профессиональной футбольной экипировки. Только оригинал от мировых брендов с быстрой доставкой по всей России.</p></div>
-<div><h4>МАГАЗИН</h4><a href="boots.html">Все бутсы</a><a href="equipment.html">Новые поступления</a><a href="balls.html">Мячи</a><a href="accessories.html">Аксессуары</a></div>
-<div><h4>КОМПАНИЯ</h4><a href="about.html">О нас</a><a href="about.html">Наш бренд</a><a href="contacts.html">Контакты</a></div>
-<div><h4>ПОДДЕРЖКА</h4><a href="contacts.html">Доставка и оплата</a><a href="contacts.html">Обмен и возврат</a><a href="contacts.html#faq">FAQ</a></div>
-</div>
-<div class="fbot"><span>© 2026 GOALSCORE. Все права защищены.</span><span>Политика конфиденциальности · Пользовательское соглашение</span></div>
-</div></footer>`;
-
-document.body.insertAdjacentHTML('afterbegin', SPRITE + HEADER);
-document.body.insertAdjacentHTML('beforeend', FOOTER);
-
-/* ========== 3. КОРЗИНА, ФИЛЬТРЫ, ПОИСК, ФОРМЫ ========== */
+/* корзина / тост / фильтры / поиск / подписка */
 let cart = +(localStorage.getItem('gs_cart') || 0);
-const renderCart = () => document.querySelectorAll('.cart-count').forEach(el => el.textContent = cart);
-renderCart();
-
-function toast(msg) {
-  let t = document.getElementById('toast');
-  if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
-}
-
+const rc = () => document.querySelectorAll('.cart-count').forEach(el => el.textContent = cart);
+rc();
+function toast(m){ let t = document.getElementById('toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
 document.addEventListener('click', e => {
-  if (e.target.closest('.add, .qadd')) { cart++; localStorage.setItem('gs_cart', cart); renderCart(); toast('✓ Товар добавлен в корзину'); }
-  if (e.target.closest('.cart-btn')) toast('В корзине товаров: ' + cart);
+  const add = e.target.closest('.add');
+  if (add) {
+    if (add.classList.contains('ghost')) { toast('Полная карточка товара появится в демо-версии'); }
+    else { cart++; localStorage.setItem('gs_cart', cart); rc(); toast('✓ Товар добавлен в корзину'); }
+  }
+  if (e.target.closest('.cart')) toast('В корзине товаров: ' + cart);
   const f = e.target.closest('.fbtn');
   if (f) {
     document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
@@ -85,13 +50,11 @@ document.addEventListener('click', e => {
     if (!box.hidden) box.querySelector('input').focus();
   }
 });
-
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.classList.contains('subscribe-form')) toast('Промокод GOAL15 отправлен на ваш email!');
   if (e.target.classList.contains('contact-form')) { toast('Сообщение отправлено! Ответим в течение 15 минут.'); e.target.reset(); }
 });
-
 document.addEventListener('input', e => {
   if (e.target.classList.contains('search-input')) {
     const q = e.target.value.toLowerCase();
