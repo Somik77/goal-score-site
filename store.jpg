@@ -1,1 +1,8 @@
+/* Frame 1 */
+
+position: relative;
+width: 1026px;
+height: 744px;
+
+background: #FFFFFF;
 
