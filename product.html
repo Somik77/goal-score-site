@@ -72,7 +72,7 @@
 <script>
 (function(){
   var id = new URLSearchParams(location.search).get('id');
-  var p = (window.PRODUCTS || {})[id];
+  var p = PRODUCTS[id];
   if (!p) {
     document.getElementById('prod').innerHTML = '<p style="color:var(--mut);padding:40px 0;font-size:16px">Товар не найден. <a href="index.html" style="color:var(--grn)">На главную</a></p>';
     return;
