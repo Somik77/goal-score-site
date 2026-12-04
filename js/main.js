@@ -65,32 +65,12 @@ function boot(){
   if (!document.getElementById('cd-drawer'))
     document.body.insertAdjacentHTML('beforeend', DRAWER_HTML);
 
-  /* авто-замена старых контактов, если где-то остались */
-  (function(){
-    const MAP = [
-      ['+7 (812) 600-32-08', '+79316005358'],
-      ['help@score360-shop.ru', 'vlad.somov.18@inbox.ru'],
-      ['mail.score-3@yandex.ru', 'vlad.somov.18@inbox.ru'],
-      ['Горького 186', 'Горького 166'],
-      ['Горького, 186', 'Горького, 166']
-    ];
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(nd => {
-      let t = nd.nodeValue, ch = false;
-      MAP.forEach(([a,b]) => { if (t.includes(a)) { t = t.split(a).join(b); ch = true; } });
-      if (ch) nd.nodeValue = t;
-    });
-  })();
-
   function sendMail(data){
     return fetch(MAIL_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) })
       .then(r => r.ok).catch(() => false);
   }
   function toast(m){ let t = document.getElementById('toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3000); }
 
-  /* корзина */
   let items = [];
   try { items = JSON.parse(localStorage.getItem('gs_items') || '[]'); } catch(e){ items = []; }
   const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
@@ -113,7 +93,7 @@ function boot(){
   function save(){
     localStorage.setItem('gs_items', JSON.stringify(items));
     localStorage.setItem('gs_cart', count());
-    document.querySelectorAll('.cart-count, #cart-count').forEach(el => el.textContent = count());
+    document.querySelectorAll('.cart-count').forEach(el => el.textContent = count());
     renderDrawer();
   }
   const openDrawer = () => { renderDrawer(); document.getElementById('cd-overlay').hidden = false; document.getElementById('cd-drawer').hidden = false; };
@@ -139,34 +119,10 @@ function boot(){
   });
   save();
 
-  /* подкатегории: если фильтров нет — собрать из меток товаров */
-  (function(){
-    const grid = document.querySelector('.grid'); if (!grid) return;
-    const cards = [...grid.querySelectorAll('.card')];
-    cards.forEach(c => {
-      if (!c.dataset.cat) {
-        const tag = c.querySelector('.tag');
-        if (tag) c.dataset.cat = tag.textContent.trim().toLowerCase().replace(/[^a-zа-я0-9]+/gi,'-');
-      }
-    });
-    if (!document.querySelector('.fbtn')) {
-      const cats = [];
-      cards.forEach(c => (c.dataset.cat || '').split(' ').forEach(k => { if (k && !cats.includes(k)) cats.push(k); }));
-      if (cats.length) {
-        const wrap = document.createElement('div');
-        wrap.className = 'filters'; wrap.style.margin = '20px 0 0';
-        wrap.innerHTML = '<button class="fbtn active" data-f="all">Все</button>' + cats.map(k => `<button class="fbtn" data-f="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('');
-        grid.parentNode.insertBefore(wrap, grid);
-      }
-    }
-  })();
-
-  /* клики */
   document.addEventListener('click', e => {
     if (e.target.closest('.cart')) { openDrawer(); return; }
     const add = e.target.closest('.add, .qadd');
     if (add) {
-      if (add.classList.contains('ghost')) { toast('Полная карточка товара появится в демо-версии'); return; }
       const card = add.closest('.card'); if (!card) return;
       const name = card.querySelector('h3').textContent.trim();
       const price = parseInt((card.querySelector('.price') || {textContent:'0'}).textContent.replace(/\D/g,''), 10) || 0;
@@ -193,7 +149,6 @@ function boot(){
     }
   });
 
-  /* формы */
   document.addEventListener('submit', e => {
     const form = e.target;
     if (form.classList.contains('subscribe-form') || form.id === 'subscribe') {
@@ -223,7 +178,6 @@ function boot(){
     }
   });
 
-  /* фото на главной */
   const p = document.getElementById('store-photo');
   if (p) {
     const paths = ['store.jpg','Изображения/store.jpg','images/store.jpg','store.png','Изображения/store.png','images/store.png','store.jpeg','images/store.jpeg','store.webp','images/store.webp'];
