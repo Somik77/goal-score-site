@@ -106,7 +106,10 @@ h2{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
       <div><b>100%</b><span>Гарантия оригинала</span></div>
     </div>
   </div>
-  <div class="hero-art"><img id="store-photo" src="store.jpg" alt="Магазин GoalScore"></div>
+  <!-- ПРАВЫЙ ПРЯМОУГОЛЬНИК: фотография магазина -->
+  <div class="hero-art">
+    <img id="store-photo" src="store.jpg" alt="Магазин GoalScore">
+  </div>
 </div></section>
 
 <section class="sec"><div class="container">
@@ -158,5 +161,30 @@ h2{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
 </div></section>
 
 <script src="js/site.js"></script>
+<script>
+/* Фото: если store.jpg не найден — перебираем все возможные пути и имена */
+(function(){
+  var p = document.getElementById('store-photo');
+  if (!p) return;
+  var paths = [
+    'store.jpg',
+    'images/store.jpg',
+    'Изображения/store.jpg',
+    'store.png',
+    'images/store.png',
+    'Изображения/store.png',
+    'store.jpeg',
+    'images/store.jpeg',
+    'Изображения/store.jpeg',
+    'store.webp',
+    'images/store.webp',
+    'Изображения/store.webp'
+  ];
+  var i = 0;
+  p.onerror = function(){
+    if (i < paths.length) { p.src = paths[i++]; }
+  };
+})();
+</script>
 </body>
 </html>
