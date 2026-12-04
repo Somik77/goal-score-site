@@ -15,11 +15,11 @@ const PRODUCTS = {
   m6:{name:'DerbyStar Bundesliga APS',tag:'Матчевый',price:12490,img:'images/ball-6.jpg',desc:'Мяч Бундеслиги: баланс, мягкий контакт, яркий дизайн.',back:'balls.html',backTitle:'Футбольные мячи'},
   /* Экипировка */
   e1:{name:'Футболка «Красный дракон»',tag:'Футболки',badge:'Хит продаж',price:2490,img:'images/eq-1.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
-  e2:{name:'Шорты «Титан»',tag:'Шорты',price:1990,img:'images/eq-2.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
-  e3:{name:'Комплект «Чемпион»',tag:'Комплекты',price:4990,img:'images/eq-3.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
-  e4:{name:'Футболка «Зеленый шторм»',tag:'Футболки',price:2490,img:'images/eq-4.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
-  e5:{name:'Шорты «Титан» (Серый)',tag:'Шорты',price:1990,img:'images/eq-5.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
-  e6:{name:'Комплект «Классика»',tag:'Комплекты',price:4990,img:'images/eq-6.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
+  e2:{name:'Шорты «adidas»',tag:'Шорты',price:1990,img:'images/eq-2.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
+  e3:{name:'Комплект «2k sport»',tag:'Комплекты',price:4990,img:'images/eq-3.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
+  e4:{name:'Футболка «Real madrid»',tag:'Футболки',price:2490,img:'images/eq-4.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
+  e5:{name:'термобелье «nike» (черный)',tag:'Шорты',price:1990,img:'images/eq-5.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
+  e6:{name:'Костюм «adidas»',tag:'Комплекты',price:4990,img:'images/eq-6.jpg',desc:'Polyester',back:'equipment.html',backTitle:'Футбольная экипировка'},
   /* Аксессуары */
   a1:{name:'Электрический насос Pro',tag:'Насосы',badge:'Новинка',price:4990,img:'images/acc-1.jpg',back:'accessories.html',backTitle:'Каталог аксессуаров'},
   a2:{name:'Ручной насос Classic',tag:'Насосы',price:1490,img:'images/acc-2.jpg',back:'accessories.html',backTitle:'Каталог аксессуаров'},
