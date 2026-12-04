@@ -9,6 +9,7 @@ const EXTRA_CSS = `
 .cd-close{background:none;border:none;color:#9ba1a6;font-size:22px;cursor:pointer}
 .cd-items{flex:1;overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
 .cd-empty{color:#9ba1a6;font-size:14px;text-align:center;margin-top:40px}
+.cd-empty a{color:var(--grn,#2ee54a);text-decoration:underline;display:inline-block;margin-top:12px}
 .cd-item{background:#101013;border:1px solid #232326;border-radius:12px;padding:14px}
 .cd-item .nm{font-size:14px;font-weight:700;margin-bottom:8px}
 .cd-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -60,13 +61,51 @@ const DRAWER_HTML = `
 let items = [];
 try { items = JSON.parse(localStorage.getItem('gs_items') || '[]'); } catch(e){ items = []; }
 
-function ensureCart(){
-  if (!document.getElementById('gs-extra-css'))
-    document.head.insertAdjacentHTML('beforeend', '<style id="gs-extra-css">' + EXTRA_CSS + '</style>');
-  if (!document.getElementById('boot'))
-    document.body.insertAdjacentHTML('afterbegin', SPRITE);
-  if (!document.getElementById('cd-drawer'))
-    document.body.insertAdjacentHTML('beforeend', DRAWER_HTML);
+const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+const count = () => items.reduce((s,i) => s + i.qty, 0);
+const total = () => items.reduce((s,i) => s + i.qty * i.price, 0);
+
+function updateCounters(){
+  const c = count();
+  document.querySelectorAll('.cart-count').forEach(el => el.textContent = c);
+  localStorage.setItem('gs_cart', c);
+  localStorage.setItem('gs_items', JSON.stringify(items));
+}
+
+function renderDrawer(){
+  const box = document.getElementById('cd-items');
+  if (!box) return;
+  box.innerHTML = items.length ? items.map(i => `
+    <div class="cd-item">
+      <div class="nm">${i.name}</div>
+      <div class="cd-row">
+        <span class="cd-price">${fmt(i.price)}</span>
+        <span class="cd-qty">
+          <button type="button" data-act="dec" data-id="${i.name}">−</button>
+          <b>${i.qty}</b>
+          <button type="button" data-act="inc" data-id="${i.name}">+</button>
+        </span>
+        <span class="cd-sum">${fmt(i.price * i.qty)}</span>
+        <button type="button" class="cd-del" data-act="del" data-id="${i.name}" title="Удалить">×</button>
+      </div>
+    </div>`).join('') : '<p class="cd-empty">Корзина пуста<br><a href="boots.html">Перейти в каталог →</a></p>';
+  const totalEl = document.getElementById('cd-total');
+  if (totalEl) totalEl.textContent = fmt(total());
+}
+
+function openDrawer(){
+  const overlay = document.getElementById('cd-overlay');
+  const drawer = document.getElementById('cd-drawer');
+  if (overlay) overlay.hidden = false;
+  if (drawer) drawer.hidden = false;
+  renderDrawer();
+}
+
+function closeDrawer(){
+  const overlay = document.getElementById('cd-overlay');
+  const drawer = document.getElementById('cd-drawer');
+  if (overlay) overlay.hidden = true;
+  if (drawer) drawer.hidden = true;
 }
 
 function sendMail(data){
@@ -83,84 +122,50 @@ function toast(m){
   t._h = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
-const count = () => items.reduce((s,i) => s + i.qty, 0);
-const total = () => items.reduce((s,i) => s + i.qty * i.price, 0);
-
-function renderDrawer(){
-  const box = document.getElementById('cd-items');
-  if (!box) return;
-  box.innerHTML = items.length ? items.map(i => `
-    <div class="cd-item">
-      <div class="nm">${i.name}</div>
-      <div class="cd-row">
-        <span class="cd-price">${fmt(i.price)}</span>
-        <span class="cd-qty"><button type="button" data-act="dec" data-id="${i.name}">−</button><b>${i.qty}</b><button type="button" data-act="inc" data-id="${i.name}">+</button></span>
-        <span class="cd-sum">${fmt(i.price * i.qty)}</span>
-        <button type="button" class="cd-del" data-act="del" data-id="${i.name}" title="Удалить">×</button>
-      </div>
-    </div>`).join('') : '<p class="cd-empty">Корзина пуста</p>';
-  const totalEl = document.getElementById('cd-total');
-  if (totalEl) totalEl.textContent = fmt(total());
+function addToCart(name, price){
+  const found = items.find(i => i.name === name);
+  if (found) found.qty++;
+  else items.push({ name, price, qty:1 });
+  updateCounters();
+  toast('✓ «' + name + '» добавлен в корзину');
 }
 
-function save(){
-  localStorage.setItem('gs_items', JSON.stringify(items));
-  localStorage.setItem('gs_cart', count());
-  document.querySelectorAll('.cart-count').forEach(el => el.textContent = count());
+function initCart(){
+  if (!document.getElementById('gs-extra-css'))
+    document.head.insertAdjacentHTML('beforeend', '<style id="gs-extra-css">' + EXTRA_CSS + '</style>');
+  if (!document.getElementById('boot'))
+    document.body.insertAdjacentHTML('afterbegin', SPRITE);
+  if (!document.getElementById('cd-drawer'))
+    document.body.insertAdjacentHTML('beforeend', DRAWER_HTML);
+  updateCounters();
   renderDrawer();
 }
 
-function openDrawer(){
-  ensureCart();
-  renderDrawer();
-  const overlay = document.getElementById('cd-overlay');
-  const drawer = document.getElementById('cd-drawer');
-  if (overlay) overlay.hidden = false;
-  if (drawer) drawer.hidden = false;
-}
-
-function closeDrawer(){
-  const overlay = document.getElementById('cd-overlay');
-  const drawer = document.getElementById('cd-drawer');
-  if (overlay) overlay.hidden = true;
-  if (drawer) drawer.hidden = true;
-}
+initCart();
 
 document.addEventListener('click', e => {
-  if (e.target.closest('.cart')) { openDrawer(); return; }
-  
-  const add = e.target.closest('.add, .qadd');
-  if (add) {
-    const card = add.closest('.card');
-    if (!card) return;
-    const name = card.querySelector('h3').textContent.trim();
-    const price = parseInt((card.querySelector('.price') || {textContent:'0'}).textContent.replace(/\D/g,''), 10) || 0;
-    const found = items.find(i => i.name === name);
-    if (found) found.qty++;
-    else items.push({ name, price, qty:1 });
-    save();
-    toast('✓ «' + name + '» добавлен в корзину');
-    return;
-  }
-  
-  const drawerBtn = e.target.closest('button[data-act]');
-  if (drawerBtn && drawerBtn.closest('#cd-items')) {
-    const it = items.find(i => i.name === drawerBtn.dataset.id);
-    if (!it) return;
-    if (drawerBtn.dataset.act === 'inc') it.qty++;
-    if (drawerBtn.dataset.act === 'dec') { it.qty--; if (it.qty <= 0) items = items.filter(x => x !== it); }
-    if (drawerBtn.dataset.act === 'del') items = items.filter(i => i.name !== drawerBtn.dataset.id);
-    save();
-    return;
-  }
-  
+  const cartBtn = e.target.closest('.cart');
+  if (cartBtn) { openDrawer(); return; }
+
   const closeBtn = e.target.closest('#cd-close');
   if (closeBtn) { closeDrawer(); return; }
-  
+
   const overlay = e.target.closest('#cd-overlay');
   if (overlay) { closeDrawer(); return; }
-  
+
+  const drawerBtn = e.target.closest('button[data-act]');
+  if (drawerBtn && drawerBtn.closest('#cd-items')) {
+    const id = drawerBtn.dataset.id;
+    const it = items.find(i => i.name === id);
+    if (!it) return;
+    if (drawerBtn.dataset.act === 'inc') it.qty++;
+    if (drawerBtn.dataset.act === 'dec') { it.qty--; if (it.qty <= 0) items = items.filter(x => x.name !== id); }
+    if (drawerBtn.dataset.act === 'del') items = items.filter(i => i.name !== id);
+    updateCounters();
+    renderDrawer();
+    return;
+  }
+
   const checkoutBtn = e.target.closest('#cd-checkout');
   if (checkoutBtn) {
     const email = document.getElementById('cd-email').value.trim();
@@ -169,13 +174,31 @@ document.addEventListener('click', e => {
     const list = items.map(i => `${i.name} — ${i.qty} шт × ${fmt(i.price)} = ${fmt(i.qty * i.price)}`).join('\n');
     sendMail({ _subject:'Новый заказ GoalScore', _template:'table', 'Email клиента':email, 'Состав заказа':list, 'Итого':fmt(total()),
       _autoresponse:'Ваш заказ GoalScore принят! Мы свяжемся с вами в течение 15 минут. Тел.: +79316005358.' })
-      .then(ok => { toast(ok ? '✓ Заказ отправлен! Подтверждение ушло на ' + email : '✓ Заказ сформирован'); items = []; save(); closeDrawer(); });
+      .then(ok => {
+        toast(ok ? '✓ Заказ отправлен! Подтверждение ушло на ' + email : '✓ Заказ сформирован');
+        items = [];
+        updateCounters();
+        renderDrawer();
+        closeDrawer();
+      });
     return;
   }
-  
+
+  const addBtn = e.target.closest('.add, .qadd');
+  if (addBtn) {
+    const card = addBtn.closest('.card');
+    if (!card) return;
+    const name = card.querySelector('h3').textContent.trim();
+    const priceEl = card.querySelector('.price');
+    const price = priceEl ? parseInt(priceEl.textContent.replace(/\D/g,''), 10) || 0 : 0;
+    addToCart(name, price);
+    return;
+  }
+
   const f = e.target.closest('.fbtn');
   if (f) {
-    f.closest('.filters').querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+    const filters = f.closest('.filters');
+    if (filters) filters.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
     f.classList.add('active');
     const cat = f.dataset.f;
     let shown = 0;
@@ -186,11 +209,11 @@ document.addEventListener('click', e => {
     });
     let empty = document.querySelector('.empty');
     if (!shown) {
-      if (!empty) { empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'Ничего не найдено в этой подкатегории'; document.querySelector('.grid').after(empty); }
+      if (!empty) { empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'Ничего не найдено в этой подкатегории'; const g = document.querySelector('.grid'); if (g) g.after(empty); }
     } else if (empty) empty.remove();
     return;
   }
-  
+
   if (e.target.closest('.search-toggle')) {
     const box = document.querySelector('.search-box');
     if (box) { box.hidden = !box.hidden; if (!box.hidden) box.querySelector('input').focus(); }
@@ -233,6 +256,4 @@ if (p) {
   let i = 0;
   p.onerror = function(){ if (i < paths.length) p.src = paths[i++]; };
 }
-
-save();
 })();
