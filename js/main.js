@@ -57,58 +57,112 @@ const DRAWER_HTML = `
   </div>
 </aside>`;
 
-function boot(){
+let items = [];
+try { items = JSON.parse(localStorage.getItem('gs_items') || '[]'); } catch(e){ items = []; }
+
+function ensureCart(){
   if (!document.getElementById('gs-extra-css'))
     document.head.insertAdjacentHTML('beforeend', '<style id="gs-extra-css">' + EXTRA_CSS + '</style>');
   if (!document.getElementById('boot'))
     document.body.insertAdjacentHTML('afterbegin', SPRITE);
   if (!document.getElementById('cd-drawer'))
     document.body.insertAdjacentHTML('beforeend', DRAWER_HTML);
+}
 
-  function sendMail(data){
-    return fetch(MAIL_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) })
-      .then(r => r.ok).catch(() => false);
-  }
-  function toast(m){ let t = document.getElementById('toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3000); }
+function sendMail(data){
+  return fetch(MAIL_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) })
+    .then(r => r.ok).catch(() => false);
+}
 
-  let items = [];
-  try { items = JSON.parse(localStorage.getItem('gs_items') || '[]'); } catch(e){ items = []; }
-  const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
-  const count = () => items.reduce((s,i) => s + i.qty, 0);
-  const total = () => items.reduce((s,i) => s + i.qty * i.price, 0);
-  function renderDrawer(){
-    const box = document.getElementById('cd-items');
-    box.innerHTML = items.length ? items.map(i => `
-      <div class="cd-item">
-        <div class="nm">${i.name}</div>
-        <div class="cd-row">
-          <span class="cd-price">${fmt(i.price)}</span>
-          <span class="cd-qty"><button type="button" data-act="dec" data-id="${i.name}">−</button><b>${i.qty}</b><button type="button" data-act="inc" data-id="${i.name}">+</button></span>
-          <span class="cd-sum">${fmt(i.price * i.qty)}</span>
-          <button type="button" class="cd-del" data-act="del" data-id="${i.name}" title="Удалить">×</button>
-        </div>
-      </div>`).join('') : '<p class="cd-empty">Корзина пуста</p>';
-    document.getElementById('cd-total').textContent = fmt(total());
-  }
-  function save(){
-    localStorage.setItem('gs_items', JSON.stringify(items));
-    localStorage.setItem('gs_cart', count());
-    document.querySelectorAll('.cart-count').forEach(el => el.textContent = count());
-    renderDrawer();
-  }
-  const openDrawer = () => { renderDrawer(); document.getElementById('cd-overlay').hidden = false; document.getElementById('cd-drawer').hidden = false; };
-  const closeDrawer = () => { document.getElementById('cd-overlay').hidden = true; document.getElementById('cd-drawer').hidden = true; };
-  document.getElementById('cd-close').addEventListener('click', closeDrawer);
-  document.getElementById('cd-overlay').addEventListener('click', closeDrawer);
-  document.getElementById('cd-items').addEventListener('click', e => {
-    const b = e.target.closest('button[data-act]'); if (!b) return;
-    const it = items.find(i => i.name === b.dataset.id); if (!it) return;
-    if (b.dataset.act === 'inc') it.qty++;
-    if (b.dataset.act === 'dec') { it.qty--; if (it.qty <= 0) items = items.filter(x => x !== it); }
-    if (b.dataset.act === 'del') items = items.filter(i => i.name !== b.dataset.id);
+function toast(m){
+  let t = document.getElementById('toast');
+  if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = m;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+const count = () => items.reduce((s,i) => s + i.qty, 0);
+const total = () => items.reduce((s,i) => s + i.qty * i.price, 0);
+
+function renderDrawer(){
+  const box = document.getElementById('cd-items');
+  if (!box) return;
+  box.innerHTML = items.length ? items.map(i => `
+    <div class="cd-item">
+      <div class="nm">${i.name}</div>
+      <div class="cd-row">
+        <span class="cd-price">${fmt(i.price)}</span>
+        <span class="cd-qty"><button type="button" data-act="dec" data-id="${i.name}">−</button><b>${i.qty}</b><button type="button" data-act="inc" data-id="${i.name}">+</button></span>
+        <span class="cd-sum">${fmt(i.price * i.qty)}</span>
+        <button type="button" class="cd-del" data-act="del" data-id="${i.name}" title="Удалить">×</button>
+      </div>
+    </div>`).join('') : '<p class="cd-empty">Корзина пуста</p>';
+  const totalEl = document.getElementById('cd-total');
+  if (totalEl) totalEl.textContent = fmt(total());
+}
+
+function save(){
+  localStorage.setItem('gs_items', JSON.stringify(items));
+  localStorage.setItem('gs_cart', count());
+  document.querySelectorAll('.cart-count').forEach(el => el.textContent = count());
+  renderDrawer();
+}
+
+function openDrawer(){
+  ensureCart();
+  renderDrawer();
+  const overlay = document.getElementById('cd-overlay');
+  const drawer = document.getElementById('cd-drawer');
+  if (overlay) overlay.hidden = false;
+  if (drawer) drawer.hidden = false;
+}
+
+function closeDrawer(){
+  const overlay = document.getElementById('cd-overlay');
+  const drawer = document.getElementById('cd-drawer');
+  if (overlay) overlay.hidden = true;
+  if (drawer) drawer.hidden = true;
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest('.cart')) { openDrawer(); return; }
+  
+  const add = e.target.closest('.add, .qadd');
+  if (add) {
+    const card = add.closest('.card');
+    if (!card) return;
+    const name = card.querySelector('h3').textContent.trim();
+    const price = parseInt((card.querySelector('.price') || {textContent:'0'}).textContent.replace(/\D/g,''), 10) || 0;
+    const found = items.find(i => i.name === name);
+    if (found) found.qty++;
+    else items.push({ name, price, qty:1 });
     save();
-  });
-  document.getElementById('cd-checkout').addEventListener('click', () => {
+    toast('✓ «' + name + '» добавлен в корзину');
+    return;
+  }
+  
+  const drawerBtn = e.target.closest('button[data-act]');
+  if (drawerBtn && drawerBtn.closest('#cd-items')) {
+    const it = items.find(i => i.name === drawerBtn.dataset.id);
+    if (!it) return;
+    if (drawerBtn.dataset.act === 'inc') it.qty++;
+    if (drawerBtn.dataset.act === 'dec') { it.qty--; if (it.qty <= 0) items = items.filter(x => x !== it); }
+    if (drawerBtn.dataset.act === 'del') items = items.filter(i => i.name !== drawerBtn.dataset.id);
+    save();
+    return;
+  }
+  
+  const closeBtn = e.target.closest('#cd-close');
+  if (closeBtn) { closeDrawer(); return; }
+  
+  const overlay = e.target.closest('#cd-overlay');
+  if (overlay) { closeDrawer(); return; }
+  
+  const checkoutBtn = e.target.closest('#cd-checkout');
+  if (checkoutBtn) {
     const email = document.getElementById('cd-email').value.trim();
     if (!items.length) { toast('Корзина пуста'); return; }
     if (!email.includes('@')) { toast('Укажите email для оформления'); return; }
@@ -116,74 +170,69 @@ function boot(){
     sendMail({ _subject:'Новый заказ GoalScore', _template:'table', 'Email клиента':email, 'Состав заказа':list, 'Итого':fmt(total()),
       _autoresponse:'Ваш заказ GoalScore принят! Мы свяжемся с вами в течение 15 минут. Тел.: +79316005358.' })
       .then(ok => { toast(ok ? '✓ Заказ отправлен! Подтверждение ушло на ' + email : '✓ Заказ сформирован'); items = []; save(); closeDrawer(); });
-  });
-  save();
-
-  document.addEventListener('click', e => {
-    if (e.target.closest('.cart')) { openDrawer(); return; }
-    const add = e.target.closest('.add, .qadd');
-    if (add) {
-      const card = add.closest('.card'); if (!card) return;
-      const name = card.querySelector('h3').textContent.trim();
-      const price = parseInt((card.querySelector('.price') || {textContent:'0'}).textContent.replace(/\D/g,''), 10) || 0;
-      const found = items.find(i => i.name === name);
-      if (found) found.qty++; else items.push({ name, price, qty:1 });
-      save(); toast('✓ «' + name + '» добавлен в корзину');
-      return;
-    }
-    const f = e.target.closest('.fbtn');
-    if (f) {
-      f.closest('.filters').querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
-      f.classList.add('active');
-      const cat = f.dataset.f; let shown = 0;
-      document.querySelectorAll('.grid .card').forEach(c => {
-        const ok = cat === 'all' || (c.dataset.cat || '').split(' ').includes(cat);
-        c.style.display = ok ? '' : 'none'; if (ok) shown++;
-      });
-      let empty = document.querySelector('.empty');
-      if (!shown) { if (!empty) { empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'Ничего не найдено в этой подкатегории'; document.querySelector('.grid').after(empty); } }
-      else if (empty) empty.remove();
-    }
-    if (e.target.closest('.search-toggle')) {
-      const box = document.querySelector('.search-box'); if (box) { box.hidden = !box.hidden; if (!box.hidden) box.querySelector('input').focus(); }
-    }
-  });
-
-  document.addEventListener('submit', e => {
-    const form = e.target;
-    if (form.classList.contains('subscribe-form') || form.id === 'subscribe') {
-      e.preventDefault();
-      const email = form.querySelector('input[type=email]').value.trim();
-      if (!email.includes('@')) { toast('Укажите email'); return; }
-      sendMail({ _subject:'Подписка GoalScore (промокод)', _template:'table', 'Email подписчика':email, 'Промокод':'GOAL15',
-        _autoresponse:'Спасибо за подписку! Ваш промокод на скидку 15%: GOAL15. Введите его при первом заказе в магазине GoalScore.' })
-        .then(ok => toast(ok ? '✓ Код GOAL15 отправлен на ' + email : '✓ Ваш код: GOAL15'));
-      form.reset();
-      return;
-    }
-    if (form.classList.contains('contact-form')) {
-      e.preventDefault();
-      const vals = [...form.querySelectorAll('input, select, textarea')].map(el => el.value);
-      sendMail({ _subject:'Обращение с сайта GoalScore', _template:'table', 'Имя':vals[0], 'Email':vals[1], 'Тема':vals[2], 'Сообщение':vals[3],
-        _autoresponse:'Мы получили ваше сообщение и ответим в течение 15 минут. Команда GoalScore, тел. +79316005358.' })
-        .then(ok => toast(ok ? '✓ Сообщение отправлено!' : '✓ Сообщение сохранено'));
-      form.reset();
-    }
-  });
-
-  document.addEventListener('input', e => {
-    if (e.target.classList.contains('search-input')) {
-      const q = e.target.value.toLowerCase();
-      document.querySelectorAll('.grid .card').forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none');
-    }
-  });
-
-  const p = document.getElementById('store-photo');
-  if (p) {
-    const paths = ['store.jpg','Изображения/store.jpg','images/store.jpg','store.png','Изображения/store.png','images/store.png','store.jpeg','images/store.jpeg','store.webp','images/store.webp'];
-    let i = 0;
-    p.onerror = function(){ if (i < paths.length) p.src = paths[i++]; };
+    return;
   }
+  
+  const f = e.target.closest('.fbtn');
+  if (f) {
+    f.closest('.filters').querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+    f.classList.add('active');
+    const cat = f.dataset.f;
+    let shown = 0;
+    document.querySelectorAll('.grid .card').forEach(c => {
+      const ok = cat === 'all' || (c.dataset.cat || '').split(' ').includes(cat);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    let empty = document.querySelector('.empty');
+    if (!shown) {
+      if (!empty) { empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'Ничего не найдено в этой подкатегории'; document.querySelector('.grid').after(empty); }
+    } else if (empty) empty.remove();
+    return;
+  }
+  
+  if (e.target.closest('.search-toggle')) {
+    const box = document.querySelector('.search-box');
+    if (box) { box.hidden = !box.hidden; if (!box.hidden) box.querySelector('input').focus(); }
+    return;
+  }
+});
+
+document.addEventListener('submit', e => {
+  const form = e.target;
+  if (form.classList.contains('subscribe-form') || form.id === 'subscribe') {
+    e.preventDefault();
+    const email = form.querySelector('input[type=email]').value.trim();
+    if (!email.includes('@')) { toast('Укажите email'); return; }
+    sendMail({ _subject:'Подписка GoalScore (промокод)', _template:'table', 'Email подписчика':email, 'Промокод':'GOAL15',
+      _autoresponse:'Спасибо за подписку! Ваш промокод на скидку 15%: GOAL15. Введите его при первом заказе в магазине GoalScore.' })
+      .then(ok => toast(ok ? '✓ Код GOAL15 отправлен на ' + email : '✓ Ваш код: GOAL15'));
+    form.reset();
+    return;
+  }
+  if (form.classList.contains('contact-form')) {
+    e.preventDefault();
+    const vals = [...form.querySelectorAll('input, select, textarea')].map(el => el.value);
+    sendMail({ _subject:'Обращение с сайта GoalScore', _template:'table', 'Имя':vals[0], 'Email':vals[1], 'Тема':vals[2], 'Сообщение':vals[3],
+      _autoresponse:'Мы получили ваше сообщение и ответим в течение 15 минут. Команда GoalScore, тел. +79316005358.' })
+      .then(ok => toast(ok ? '✓ Сообщение отправлено!' : '✓ Сообщение сохранено'));
+    form.reset();
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.classList.contains('search-input')) {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('.grid .card').forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none');
+  }
+});
+
+const p = document.getElementById('store-photo');
+if (p) {
+  const paths = ['store.jpg','Изображения/store.jpg','images/store.jpg','store.png','Изображения/store.png','images/store.png','store.jpeg','images/store.jpeg','store.webp','images/store.webp'];
+  let i = 0;
+  p.onerror = function(){ if (i < paths.length) p.src = paths[i++]; };
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+save();
 })();
