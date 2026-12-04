@@ -108,7 +108,7 @@ h2{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
   </div>
   <!-- ПРАВЫЙ ПРЯМОУГОЛЬНИК: фотография магазина -->
   <div class="hero-art">
-    <img id="store-photo" src="images/store.jpg" alt="Магазин GoalScore">
+    <img id="store-photo" src="images/store.png" alt="Магазин GoalScore">
   </div>
 </div></section>
 
@@ -160,31 +160,6 @@ h2{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
   </div>
 </div></section>
 
-<script src="js/site.js"></script>
-<script>
-/* Фото: если store.jpg не найден — перебираем все возможные пути и имена */
-(function(){
-  var p = document.getElementById('store-photo');
-  if (!p) return;
-  var paths = [
-    'store.jpg',
-    'images/store.jpg',
-    'Изображения/store.jpg',
-    'store.png',
-    'images/store.png',
-    'Изображения/store.png',
-    'store.jpeg',
-    'images/store.jpeg',
-    'Изображения/store.jpeg',
-    'store.webp',
-    'images/store.webp',
-    'Изображения/store.webp'
-  ];
-  var i = 0;
-  p.onerror = function(){
-    if (i < paths.length) { p.src = paths[i++]; }
-  };
-})();
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
