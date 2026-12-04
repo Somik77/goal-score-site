@@ -1,18 +1,1 @@
-/* Frame 1 */
 
-position: relative;
-width: 1026px;
-height: 744px;
-
-background: #FFFFFF;
-
-
-/* image 1 */
-
-position: absolute;
-width: 1031px;
-height: 773px;
-left: -5px;
-top: -15px;
-
-background: url(.png);
