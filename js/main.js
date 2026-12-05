@@ -65,16 +65,11 @@ const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
 const count = () => items.reduce((s, i) => s + i.qty, 0);
 const total = () => items.reduce((s, i) => s + i.qty * i.price, 0);
 
-/* Счётчик корзины в шапке — на любой странице */
-function paintCounters(){
+function updateCounters(){
   const c = count();
   document.querySelectorAll('.cart-count').forEach(el => { el.textContent = c; });
-}
-
-function save(){
+  localStorage.setItem('gs_cart', c);
   localStorage.setItem('gs_items', JSON.stringify(items));
-  localStorage.setItem('gs_cart', count());
-  paintCounters();
 }
 
 function renderDrawer(){
@@ -131,7 +126,7 @@ function addToCart(name, price){
   const found = items.find(i => i.name === name);
   if (found) found.qty++;
   else items.push({ name, price, qty:1 });
-  save();
+  updateCounters();
   renderDrawer();
   toast('✓ «' + name + '» добавлен в корзину');
 }
@@ -143,28 +138,47 @@ function initCart(){
     document.body.insertAdjacentHTML('afterbegin', SPRITE);
   if (!document.getElementById('cd-drawer'))
     document.body.insertAdjacentHTML('beforeend', DRAWER_HTML);
+  updateCounters();
+  renderDrawer();
+}
 
-  const closeBtn = document.getElementById('cd-close');
-  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-  const overlay = document.getElementById('cd-overlay');
-  if (overlay) overlay.addEventListener('click', closeDrawer);
+/* синхронизация корзины между открытыми вкладками */
+window.addEventListener('storage', e => {
+  if (e.key === 'gs_items') {
+    try { items = JSON.parse(e.newValue || '[]'); } catch(err){ items = []; }
+    updateCounters();
+    renderDrawer();
+  }
+});
 
-  const itemsBox = document.getElementById('cd-items');
-  if (itemsBox) itemsBox.addEventListener('click', e => {
-    const b = e.target.closest('button[data-act]');
-    if (!b) return;
-    const id = b.dataset.id;
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCart);
+else initCart();
+
+document.addEventListener('click', e => {
+  const cartBtn = e.target.closest('.cart');
+  if (cartBtn) { openDrawer(); return; }
+
+  const closeBtn = e.target.closest('#cd-close');
+  if (closeBtn) { closeDrawer(); return; }
+
+  const overlay = e.target.closest('#cd-overlay');
+  if (overlay) { closeDrawer(); return; }
+
+  const drawerBtn = e.target.closest('button[data-act]');
+  if (drawerBtn && drawerBtn.closest('#cd-items')) {
+    const id = drawerBtn.dataset.id;
     const it = items.find(i => i.name === id);
     if (!it) return;
-    if (b.dataset.act === 'inc') it.qty++;
-    if (b.dataset.act === 'dec') { it.qty--; if (it.qty <= 0) items = items.filter(x => x.name !== id); }
-    if (b.dataset.act === 'del') items = items.filter(i => i.name !== id);
-    save();
+    if (drawerBtn.dataset.act === 'inc') it.qty++;
+    if (drawerBtn.dataset.act === 'dec') { it.qty--; if (it.qty <= 0) items = items.filter(x => x.name !== id); }
+    if (drawerBtn.dataset.act === 'del') items = items.filter(i => i.name !== id);
+    updateCounters();
     renderDrawer();
-  });
+    return;
+  }
 
-  const checkoutBtn = document.getElementById('cd-checkout');
-  if (checkoutBtn) checkoutBtn.addEventListener('click', () => {
+  const checkoutBtn = e.target.closest('#cd-checkout');
+  if (checkoutBtn) {
     const email = document.getElementById('cd-email').value.trim();
     if (!items.length) { toast('Корзина пуста'); return; }
     if (!email.includes('@')) { toast('Укажите email для оформления'); return; }
@@ -174,32 +188,12 @@ function initCart(){
       .then(ok => {
         toast(ok ? '✓ Заказ отправлен! Подтверждение ушло на ' + email : '✓ Заказ сформирован');
         items = [];
-        save();
+        updateCounters();
         renderDrawer();
         closeDrawer();
       });
-  });
-
-  save();
-  renderDrawer();
-}
-
-/* Синхронизация корзины между открытыми вкладками браузера */
-window.addEventListener('storage', e => {
-  if (e.key === 'gs_items') {
-    try { items = JSON.parse(e.newValue || '[]'); } catch(err){ items = []; }
-    paintCounters();
-    renderDrawer();
+    return;
   }
-});
-
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCart);
-else initCart();
-
-/* Кнопка корзины в шапке — открывает корзину на ЛЮБОЙ странице */
-document.addEventListener('click', e => {
-  const cartBtn = e.target.closest('.cart');
-  if (cartBtn) { openDrawer(); return; }
 
   const addBtn = e.target.closest('.add, .qadd');
   if (addBtn) {
