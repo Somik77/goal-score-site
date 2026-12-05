@@ -9,7 +9,7 @@ const EXTRA_CSS = `
 .cd-close{background:none;border:none;color:#9ba1a6;font-size:22px;cursor:pointer}
 .cd-items{flex:1;overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
 .cd-empty{color:#9ba1a6;font-size:14px;text-align:center;margin-top:40px}
-.cd-empty a{color:var(--grn,#2ee54a);text-decoration:underline;display:inline-block;margin-top:12px}
+.cd-empty a{color:#2ee54a;text-decoration:underline;display:inline-block;margin-top:12px}
 .cd-item{background:#101013;border:1px solid #232326;border-radius:12px;padding:14px}
 .cd-item .nm{font-size:14px;font-weight:700;margin-bottom:8px}
 .cd-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -249,11 +249,4 @@ document.addEventListener('input', e => {
     document.querySelectorAll('.grid .card').forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none');
   }
 });
-
-const p = document.getElementById('store-photo');
-if (p) {
-  const paths = ['store.jpg','Изображения/store.jpg','images/store.jpg','store.png','Изображения/store.png','images/store.png','store.jpeg','images/store.jpeg','store.webp','images/store.webp'];
-  let i = 0;
-  p.onerror = function(){ if (i < paths.length) p.src = paths[i++]; };
-}
 })();
