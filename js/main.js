@@ -142,7 +142,7 @@ function initCart(){
   renderDrawer();
 }
 
-/* синхронизация корзины между открытыми вкладками */
+/* синхронизация между открытыми вкладками браузера */
 window.addEventListener('storage', e => {
   if (e.key === 'gs_items') {
     try { items = JSON.parse(e.newValue || '[]'); } catch(err){ items = []; }
