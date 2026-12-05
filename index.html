@@ -152,6 +152,22 @@ h2{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
   </div>
 </div></section>
 
-<script src="js/site.js"></script>
+<script src="js/main.js"></script>
+<script>
+/* Фото главного экрана: перебор всех путей, где может лежать файл */
+(function(){
+  var p = document.getElementById('store-photo');
+  if (!p) return;
+  var paths = [
+    'store.jpg','store.jpeg','store.png','store.webp',
+    'images/store.jpg','images/store.jpeg','images/store.png','images/store.webp',
+    'Изображения/store.jpg','Изображения/store.jpeg','Изображения/store.png','Изображения/store.webp',
+    'Изображения/1.jpg','Изображения/photo.jpg','Изображения/image.jpg',
+    'images/1.jpg','images/photo.jpg','images/image.jpg'
+  ];
+  var i = 0;
+  p.onerror = function(){ if (i < paths.length) { p.src = paths[i++]; } };
+})();
+</script>
 </body>
 </html>
