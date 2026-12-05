@@ -2,29 +2,7 @@
 const OWNER_EMAIL = 'vlad.somov.18@inbox.ru';
 const MAIL_ENDPOINT = 'https://formsubmit.co/ajax/' + OWNER_EMAIL;
 
-const EXTRA_CSS = `
-.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150}
-.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:92vw;background:#151518;border-left:1px solid #232326;z-index:160;display:flex;flex-direction:column}
-.cd-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid #232326;font-weight:800;font-size:18px}
-.cd-close{background:none;border:none;color:#9ba1a6;font-size:22px;cursor:pointer}
-.cd-items{flex:1;overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
-.cd-empty{color:#9ba1a6;font-size:14px;text-align:center;margin-top:40px}
-.cd-empty a{color:#2ee54a;text-decoration:underline;display:inline-block;margin-top:12px}
-.cd-item{background:#101013;border:1px solid #232326;border-radius:12px;padding:14px}
-.cd-item .nm{font-size:14px;font-weight:700;margin-bottom:8px}
-.cd-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cd-price{color:#9ba1a6;font-size:13px}
-.cd-qty{display:flex;align-items:center;gap:8px}
-.cd-qty button{width:26px;height:26px;border-radius:8px;border:1px solid #26272a;background:#17181a;color:#fff;cursor:pointer}
-.cd-sum{font-weight:800;font-size:14px;min-width:70px;text-align:right}
-.cd-del{background:none;border:none;color:#ff5a5a;font-size:18px;cursor:pointer;margin-left:6px}
-.cd-foot{padding:18px 22px;border-top:1px solid #232326;display:flex;flex-direction:column;gap:12px}
-.cd-total{display:flex;justify-content:space-between;font-size:16px}
-.cd-total b{color:#2ee54a}
-.cd-email{height:48px;background:#0d0e10;border:1px solid #232326;border-radius:10px;padding:0 14px;color:#fff;outline:none}
-.cd-checkout{height:52px;border:none;border-radius:999px;background:#2ee54a;color:#0a2b12;font-weight:800;cursor:pointer}
-#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#2ee54a;color:#0a2b12;font-weight:800;padding:12px 24px;border-radius:999px;opacity:0;transition:.3s;z-index:300}
-#toast.show{transform:translate(-50%,0);opacity:1}`;
+const TOAST_CSS = `#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#2ee54a;color:#0a2b12;font-weight:800;padding:12px 24px;border-radius:999px;opacity:0;transition:.3s;z-index:300}#toast.show{transform:translate(-50%,0);opacity:1}`;
 
 const SPRITE = `
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -46,71 +24,17 @@ const SPRITE = `
 <symbol id="map" viewBox="0 0 900 380"><rect width="900" height="380" fill="#0c100c"/><g stroke="#1d3a1d" stroke-width="3" fill="none"><path d="M0 60h900M0 140h900M0 220h900M0 300h900"/><path d="M120 0v380M300 0v380M480 0v380M660 0v380M820 0v380"/></g><g stroke="#2ee54a" stroke-width="5" fill="none" opacity=".8"><path d="M0 250c140-40 240 20 380-30s260-10 520-60"/><path d="M430 0c-20 120 40 200 20 380"/><path d="M0 120c200 30 420-40 900 40"/></g><circle cx="450" cy="180" r="70" fill="#2ee54a" opacity=".12"/><circle cx="450" cy="180" r="34" fill="#2ee54a" opacity=".18"/><path d="M450 150c-16 0-26 12-26 26 0 20 26 44 26 44s26-24 26-44c0-14-10-26-26-26z" fill="#2ee54a"/><circle cx="450" cy="176" r="9" fill="#0c100c"/><rect x="486" y="150" width="150" height="34" rx="6" fill="#0c100c" stroke="#2ee54a"/><text x="561" y="172" text-anchor="middle" font-family="Arial" font-size="16" fill="#eaffe9">ул. Горького 166</text></symbol>
 </svg>`;
 
-const DRAWER_HTML = `
-<div class="cart-overlay" id="cd-overlay" hidden></div>
-<aside class="cart-drawer" id="cd-drawer" hidden>
-  <div class="cd-head">Корзина <button class="cd-close" id="cd-close" type="button">×</button></div>
-  <div class="cd-items" id="cd-items"></div>
-  <div class="cd-foot">
-    <div class="cd-total">Итого: <b id="cd-total">0 ₽</b></div>
-    <input class="cd-email" id="cd-email" type="email" placeholder="Ваш email для оформления">
-    <button class="cd-checkout" id="cd-checkout" type="button">Оформить заказ</button>
-  </div>
-</aside>`;
-
 let items = [];
 try { items = JSON.parse(localStorage.getItem('gs_items') || '[]'); } catch(e){ items = []; }
 
 const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
 const count = () => items.reduce((s,i) => s + i.qty, 0);
-const total = () => items.reduce((s,i) => s + i.qty * i.price, 0);
 
 function updateCounters(){
   const c = count();
   document.querySelectorAll('.cart-count').forEach(el => el.textContent = c);
   localStorage.setItem('gs_cart', c);
   localStorage.setItem('gs_items', JSON.stringify(items));
-}
-
-function renderDrawer(){
-  const box = document.getElementById('cd-items');
-  if (!box) return;
-  box.innerHTML = items.length ? items.map(i => `
-    <div class="cd-item">
-      <div class="nm">${i.name}</div>
-      <div class="cd-row">
-        <span class="cd-price">${fmt(i.price)}</span>
-        <span class="cd-qty">
-          <button type="button" data-act="dec" data-id="${i.name}">−</button>
-          <b>${i.qty}</b>
-          <button type="button" data-act="inc" data-id="${i.name}">+</button>
-        </span>
-        <span class="cd-sum">${fmt(i.price * i.qty)}</span>
-        <button type="button" class="cd-del" data-act="del" data-id="${i.name}" title="Удалить">×</button>
-      </div>
-    </div>`).join('') : '<p class="cd-empty">Корзина пуста<br><a href="boots.html">Перейти в каталог →</a></p>';
-  const totalEl = document.getElementById('cd-total');
-  if (totalEl) totalEl.textContent = fmt(total());
-}
-
-function openDrawer(){
-  const overlay = document.getElementById('cd-overlay');
-  const drawer = document.getElementById('cd-drawer');
-  if (overlay) overlay.hidden = false;
-  if (drawer) drawer.hidden = false;
-  renderDrawer();
-}
-
-function closeDrawer(){
-  const overlay = document.getElementById('cd-overlay');
-  const drawer = document.getElementById('cd-drawer');
-  if (overlay) overlay.hidden = true;
-  if (drawer) drawer.hidden = true;
-}
-
-function sendMail(data){
-  return fetch(MAIL_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) })
-    .then(r => r.ok).catch(() => false);
 }
 
 function toast(m){
@@ -122,65 +46,25 @@ function toast(m){
   t._h = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-function addToCart(name, price){
-  const found = items.find(i => i.name === name);
-  if (found) found.qty++;
-  else items.push({ name, price, qty:1 });
-  updateCounters();
-  toast('✓ «' + name + '» добавлен в корзину');
+function sendMail(data){
+  return fetch(MAIL_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) })
+    .then(r => r.ok).catch(() => false);
 }
 
-function initCart(){
-  if (!document.getElementById('gs-extra-css'))
-    document.head.insertAdjacentHTML('beforeend', '<style id="gs-extra-css">' + EXTRA_CSS + '</style>');
+function init(){
+  if (!document.getElementById('gs-toast-css'))
+    document.head.insertAdjacentHTML('beforeend', '<style id="gs-toast-css">' + TOAST_CSS + '</style>');
   if (!document.getElementById('boot'))
     document.body.insertAdjacentHTML('afterbegin', SPRITE);
-  if (!document.getElementById('cd-drawer'))
-    document.body.insertAdjacentHTML('beforeend', DRAWER_HTML);
   updateCounters();
-  renderDrawer();
 }
-
-initCart();
+init();
 
 document.addEventListener('click', e => {
+  /* Кнопка корзины в шапке: переход на страницу cart.html с любой вкладки */
   const cartBtn = e.target.closest('.cart');
-  if (cartBtn) { openDrawer(); return; }
-
-  const closeBtn = e.target.closest('#cd-close');
-  if (closeBtn) { closeDrawer(); return; }
-
-  const overlay = e.target.closest('#cd-overlay');
-  if (overlay) { closeDrawer(); return; }
-
-  const drawerBtn = e.target.closest('button[data-act]');
-  if (drawerBtn && drawerBtn.closest('#cd-items')) {
-    const id = drawerBtn.dataset.id;
-    const it = items.find(i => i.name === id);
-    if (!it) return;
-    if (drawerBtn.dataset.act === 'inc') it.qty++;
-    if (drawerBtn.dataset.act === 'dec') { it.qty--; if (it.qty <= 0) items = items.filter(x => x.name !== id); }
-    if (drawerBtn.dataset.act === 'del') items = items.filter(i => i.name !== id);
-    updateCounters();
-    renderDrawer();
-    return;
-  }
-
-  const checkoutBtn = e.target.closest('#cd-checkout');
-  if (checkoutBtn) {
-    const email = document.getElementById('cd-email').value.trim();
-    if (!items.length) { toast('Корзина пуста'); return; }
-    if (!email.includes('@')) { toast('Укажите email для оформления'); return; }
-    const list = items.map(i => `${i.name} — ${i.qty} шт × ${fmt(i.price)} = ${fmt(i.qty * i.price)}`).join('\n');
-    sendMail({ _subject:'Новый заказ GoalScore', _template:'table', 'Email клиента':email, 'Состав заказа':list, 'Итого':fmt(total()),
-      _autoresponse:'Ваш заказ GoalScore принят! Мы свяжемся с вами в течение 15 минут. Тел.: +79316005358.' })
-      .then(ok => {
-        toast(ok ? '✓ Заказ отправлен! Подтверждение ушло на ' + email : '✓ Заказ сформирован');
-        items = [];
-        updateCounters();
-        renderDrawer();
-        closeDrawer();
-      });
+  if (cartBtn) {
+    if (!location.pathname.endsWith('cart.html')) location.href = 'cart.html';
     return;
   }
 
@@ -191,7 +75,11 @@ document.addEventListener('click', e => {
     const name = card.querySelector('h3').textContent.trim();
     const priceEl = card.querySelector('.price');
     const price = priceEl ? parseInt(priceEl.textContent.replace(/\D/g,''), 10) || 0 : 0;
-    addToCart(name, price);
+    const found = items.find(i => i.name === name);
+    if (found) found.qty++;
+    else items.push({ name, price, qty:1 });
+    updateCounters();
+    toast('✓ «' + name + '» добавлен в корзину');
     return;
   }
 
@@ -249,4 +137,11 @@ document.addEventListener('input', e => {
     document.querySelectorAll('.grid .card').forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none');
   }
 });
+
+const p = document.getElementById('store-photo');
+if (p) {
+  const paths = ['store.jpg','Изображения/store.jpg','images/store.jpg','store.png','Изображения/store.png','images/store.png','store.jpeg','images/store.jpeg','store.webp','images/store.webp'];
+  let i = 0;
+  p.onerror = function(){ if (i < paths.length) p.src = paths[i++]; };
+}
 })();
